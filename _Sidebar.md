@@ -1,6 +1,6 @@
 # Table of contents
 * Basics
-   * [Introduction, Background on the windows ribbon](Introduction,-Background)
+   * [Introduction, Background on the windows ribbon](Introduction)
    * [Basic Ribbon Wrapper](Basic-Ribbon-Wrapper)
    Basic .NET wrappers for windows ribbon.
    * [Quickstart Tutorial](Quickstart-Tutorial)
@@ -64,11 +64,11 @@
    * [Preview the Ribbon](Preview-the-Ribbon)
    * [Specifying Ribbon Commands](Specifying-Ribbon-Commands)
    * [Designing Ribbon Views](Designing-Ribbon-Views)
-   * [Behind the Scenes]()
+
 * Modeling Guidelines
-   * [Architecture](WindowsRibbon-Internals)
+   * [WindowsRibbon Internals](WindowsRibbon-Internals)
 * How to ...
-  * [News and Hints](News-and-Hints)
+   * [News and Hints](News-and-Hints)
 
 
 
