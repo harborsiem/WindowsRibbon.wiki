@@ -1,7 +1,9 @@
+## ContextualTabs
+
 [Windows Ribbon for WinForms](https://github.com/harborsiem/Windowsribbon) library now supports Contextual Tabs. 
 The result of this post is a yet another sample, “14-ContextualTabs”, found on the project site.
 
-  ![](/Images/ContextualTabs.png)
+ ![](/Images/ContextualTabs.png)
 
 
 
@@ -12,7 +14,7 @@ For example, in word, when you select a table in your document, you get two addi
  
 
 The basic working unit is a *TabGroup*, which is a group of contextual tabs with the same context. 
- A *TabGroup* has a property named *ContextAvailable* (Property Identifier: UI_PKEY_ContextAvailable) which can have the following values:
+A *TabGroup* has a property named *ContextAvailable* (Property Identifier: UI_PKEY_ContextAvailable) which can have the following values:
 
  
 

@@ -1,6 +1,8 @@
+## Create a new project
+
 Choose "File | New (Ctrl+N)" to create a new project:
 
-  ![](./Images/RibbonTools/New.png)
+ ![](./Images/RibbonTools/New.png)
 
 The RibbonTools comes either with an empty ribbon document or with a WordPad template that contains a ribbon that is virtually identical to the one uses by WordPad in Windows 7 and newer Windows versions. Here we have a look to the WordPad template. Make sure to select this template at the top of the dialog box.
 
@@ -8,7 +10,7 @@ Next, you need to specify a directory where you want to store the ribbon file. I
 
 When you click OK, the ribbon document will be generated and all resources (images) used by the ribbon will be copied to the "Ribbon\Res" subdirectory. This can take a couple of seconds, after which your screen will look like this:
 
-  ![](./Images/RibbonTools/RibbonTools.png)
+ ![](./Images/RibbonTools/RibbonTools.png)
 
 The main area on the left of the screen is divided into 3 tabs:
 

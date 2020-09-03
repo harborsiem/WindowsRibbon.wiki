@@ -1,6 +1,8 @@
+## Application Menu with Buttons
+
 Before we start to use ribbon features, we must learn the basics of ribbon markup. 
 
-**Commands and Views**  
+**Commands and Views**
 
 A command is an action that is identified by a number, it can be opening the save-as dialog, printing the current document, closing the application, etc. everything you can do in a function call.
 
@@ -99,20 +101,20 @@ Following is a definition of some commands in ribbon markup:
 
 Explanation: here we define 4 different commands. Each command has properties assigned either by xml attributes or child elements. We use the following (full list is available at [“Commands and Resources”](https://docs.microsoft.com/en-us/windows/win32/windowsribbon/windowsribbon-reference-elements-command) on MSDN):
 
--  *Name* – this name is used later in the views section to reference to this command
--  *Id* – this is the ID of the command. We get it in code when a command event occurs.
--  *LabelTitle* – the label title of the command
--  *LabelDescription* – the label description of the command
--  *TooltipTitle* – the tooltip title of the command with bold font
--  *TooltipDescription* – the tooltip description of the command
--  LargeImages – large image filename for the command, usually 32×32 pixels
--  SmallImages – small image filename for the command, usually 16×16 pixels
+- *Name* – this name is used later in the views section to reference to this command
+- *Id* – this is the ID of the command. We get it in code when a command event occurs.
+- *LabelTitle* – the label title of the command
+- *LabelDescription* – the label description of the command
+- *TooltipTitle* – the tooltip title of the command with bold font
+- *TooltipDescription* – the tooltip description of the command
+- LargeImages – large image filename for the command, usually 32×32 pixels
+- SmallImages – small image filename for the command, usually 16×16 pixels
 
 **Setting shortcuts to menu items** 
 Setting a key shortcut for a menu item is done by adding "&amp;amp;" in *LabelTitle* before the letter you want as a shortcut (similar to shortcuts in the “old” menu system), see the *LabelTitle* of “New” command for example.
 
 **Some comments about image resources in Ribbon markup** 
-The filename defined in the markup (like in *LargeImages* and *SmallImages* element), should be a valid (relative or full) path to a filename, otherwise the resource compiler (rc.exe) will output a compilation error: “error RC2135: file not found: <filename>”.
+The filename defined in the markup (like in *LargeImages* and *SmallImages* element), should be a valid (relative or full) path to a filename, otherwise the resource compiler (rc.exe) will output a compilation error: “error RC2135: file not found: *filename*”.
 The image file format should be BMP with 32 BPP ARGB pixel format. Many image editing programs, like Microsoft Paint do not preserve the highest order 8-bit alpha channel when saving, thus creating only 24-bit images, the result is that the image will not appear at all. 
 
 Under both images elements you can put several image files in different sizes, the ribbon framework will choose the best size according to the current DPI setting. For us, normal users, setting two images for 32×32 and 16×16 should be enough. For more information, see ["Specifying Ribbon Image Resources"](https://docs.microsoft.com/en-us/windows/win32/windowsribbon/windowsribbon-imageformats) on MSDN.
@@ -198,7 +200,7 @@ using RibbonLib.Interop;
 
 So, there you have it, a WinForms application with a Ribbon Application Menu.
 
-  ![](./Images/ApplicationMenu_Button.png)
+ ![](./Images/ApplicationMenu_Button.png)
 
 
 

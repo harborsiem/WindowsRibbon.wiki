@@ -1,3 +1,5 @@
+## SizeDefinition
+
 After reviewing the MSDN documentation for the [Windows Ribbon Framework](https://docs.microsoft.com/en-us/windows/win32/windowsribbon/-uiplat-windowsribbon-entry) I’ve discovered there is only one subject I haven’t covered in my ribbon posts. This post comes to rectify this issue.
 
 This post is about how to define custom size definitions for ribbon group elements. The post is entirely about ribbon markup, so no changes to the [Windows Ribbon for WinForms](https://github.com/harborsiem/WindowsRibbon) library.
@@ -6,7 +8,7 @@ Nevertheless, I’ve uploaded a new sample “18-SizeDefinition” to the projec
 
 
 
-  ![](./Images/SizeDefinition.png)
+ ![](./Images/SizeDefinition.png)
 
 
 
@@ -18,7 +20,7 @@ Nevertheless, I’ve uploaded a new sample “18-SizeDefinition” to the projec
 Every group can scale to the following sizes: *Large*, *Medium*, *Small* and *Popup*. This allows the ribbon framework to show the UI even when we don’t have a lot of screen space.
 
 > !Note:  
-> Scaling, which has an important impact on how your group will look was already reviewed in [Windows Ribbon for WinForm, Part 6 – Tabs, Groups and HelpButton](Tabs,-Groups-and-HelpButton).
+> Scaling, which has an important impact on how your group will look was already reviewed in [Windows Ribbon for WinForm, Tabs, Groups and HelpButton](Tabs,-Groups-and-HelpButton).
 
 
 

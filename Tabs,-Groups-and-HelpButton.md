@@ -1,12 +1,14 @@
+## Tabs, Groups and HelpButton
+
 In this post I’ll review some more common ribbon features, namely: 
 
--	Tabs
--	Groups
--	Help Button
+- Tabs
+- Groups
+- Help Button
 
 The result of this post is yet another sample application, named 04-TabGroupHelp. You can find it on the project page and it looks like this:
 
-  ![](./Images/Tab_Groups.png)
+ ![](./Images/Tab_Groups.png)
 
 
 

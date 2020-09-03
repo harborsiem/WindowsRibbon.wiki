@@ -1,14 +1,15 @@
+## Application Menu with SplitButton and DropDownButton
 Today I’ll show you how to use the following ribbon features inside a WinForms application:
 
-  - Menu Group
+- Menu Group
 
-  - Split Button in an Application Menu
+- Split Button in an Application Menu
 
-  - Drop Down Button in an Application Menu
+- Drop Down Button in an Application Menu
 
 The result of this post looks like this:
 
-  ![](./Images/ApplicationMenu_SplitButton.png)
+ ![](./Images/ApplicationMenu_SplitButton.png)
 
 
 

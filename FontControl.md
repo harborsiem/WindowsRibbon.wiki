@@ -1,7 +1,9 @@
+## FontControl
+
 [Windows Ribbon for WinForms](https://github.com/harborsiem/windowsribbon) library now supports FontControl control. 
 The result of this post is a yet another sample, “12-FontControl”, found on the project site.
 
-  ![](./Images/FontControl1.png)
+ ![](./Images/FontControl1.png)
 
 
 
@@ -10,13 +12,13 @@ FontControl is another special control provided by the [Windows Ribbon Framework
 It allows you to choose font family, size, colors and related effects. 
 It has three types, each exposing a little more functionality then the other:
 
-  - Font Only
+- Font Only
 
-  - Font with Color
+- Font with Color
 
-  - Rich Font
+- Rich Font
 
-  ![](./Images/FontControl2.png)
+ ![](./Images/FontControl2.png)
 
 
 
@@ -25,54 +27,54 @@ Check [Font Control](https://docs.microsoft.com/en-us/windows/win32/windowsribbo
 **FontControl Properties** (with internal details)
 Following is the list of properties which are unique for *FontControl* control. The rest of the properties have been reviewed in previous posts.
 
-  - *FontProperties* – This property is of type *IPropertyStore* and holds all the font specific properties, like *Size*, *Bold*, *Underline*, etc. 
- In the *FontControl* helper class I use this property internally to access the other properties but do not expose it to the user, since it has no use other than being an access point to the other properties. 
+- *FontProperties* – This property is of type *IPropertyStore* and holds all the font specific properties, like *Size*, *Bold*, *Underline*, etc. 
+In the *FontControl* helper class I use this property internally to access the other properties but do not expose it to the user, since it has no use other than being an access point to the other properties. 
  Property Identifier: UI_PKEY_FontProperties
 
-  - *ChangedProperties* – This property contains all the recently changed properties. 
- The *FontControl* doesn’t expose it but provides it as one of the parameters in the Execute / Preview / CancelPreview events. For example, if you click on the “Bold” button, the Execute event will be called and the “this” property will contain only the Bold property. 
+- *ChangedProperties* – This property contains all the recently changed properties. 
+The *FontControl* doesn’t expose it but provides it as one of the parameters in the Execute / Preview / CancelPreview events. For example, if you click on the “Bold” button, the Execute event will be called and the “this” property will contain only the Bold property. 
  Property Identifier: UI_PKEY_FontProperties_ChangedProperties
 
-  - *Family* – The selected font family name. 
+- *Family* – The selected font family name. 
  Property Identifier: UI_PKEY_FontProperties_Family
 
-  - *Size* – The size of the font. 
+- *Size* – The size of the font. 
  Property Identifier: UI_PKEY_FontProperties_Size
 
-  - *Bold* – Flag that indicates whether bold is selected. 
+- *Bold* – Flag that indicates whether bold is selected. 
  Property Identifier: UI_PKEY_FontProperties_Bold
 
-  -  *Italic* – Flag that indicates whether italic is selected. 
+- *Italic* – Flag that indicates whether italic is selected. 
  Property Identifier: UI_PKEY_FontProperties_Italic
 
-  - *Underline* – Flag that indicates whether underline is selected. 
+- *Underline* – Flag that indicates whether underline is selected. 
  Property Identifier: UI_PKEY_FontProperties_Underline
 
-  - *Strikethrough* – Flag that indicates whether strikethrough is selected (sometimes called Strikeout). 
+- *Strikethrough* – Flag that indicates whether strikethrough is selected (sometimes called Strikeout). 
  Property Identifier: UI_PKEY_FontProperties_Strikethrough
 
-  - *VerticalPositioning* – Flag that indicates which one of the Subscript and Superscript buttons are selected, if any. 
+- *VerticalPositioning* – Flag that indicates which one of the Subscript and Superscript buttons are selected, if any. 
  Property Identifier: UI_PKEY_FontProperties_VerticalPositioning
 
-  - *ForegroundColor* – Contains the text color if *ForegroundColorType* is set to *RGB*. The *FontControl* helper class expose this property as a .NET Color and handles internally the conversion to and from COLORREF structure. 
+- *ForegroundColor* – Contains the text color if *ForegroundColorType* is set to *RGB*. The *FontControl* helper class expose this property as a .NET Color and handles internally the conversion to and from COLORREF structure. 
  Property Identifier: UI_PKEY_FontProperties_ForegroundColor
 
-  - *ForegroundColorType* – The text color type. Valid values are *RGB* and *Automatic*. 
- If *RGB* is selected, the user should get the color from the *ForegroundColor* property. 
- If *Automatic* is selected the user should use *SystemColors.WindowText*. 
- The *FontControl* helper class doesn’t expose the *ForegroundColorType* property. Instead it implements the color selection algorithm internally (i.e. return correct color according to the type property). 
+- *ForegroundColorType* – The text color type. Valid values are *RGB* and *Automatic*. 
+If *RGB* is selected, the user should get the color from the *ForegroundColor* property. 
+If *Automatic* is selected the user should use *SystemColors.WindowText*. 
+The *FontControl* helper class doesn’t expose the *ForegroundColorType* property. Instead it implements the color selection algorithm internally (i.e. return correct color according to the type property). 
  Property Identifier: UI_PKEY_FontProperties_ForegroundColorType
 
-  - *BackgroundColor* – Contains the background color if *BackgroundColorType* is set to *RGB*. The *FontControl* helper class expose this property as a .NET Color and handles internally the conversion to and from COLORREF structure. 
+- *BackgroundColor* – Contains the background color if *BackgroundColorType* is set to *RGB*. The *FontControl* helper class expose this property as a .NET Color and handles internally the conversion to and from COLORREF structure. 
  Property Identifier: UI_PKEY_FontProperties_BackgroundColor
 
-  - *BackgroundColorType* – The background color type. Valid values are RGB and NoColor. 
- If *RGB* is selected, the user should get the color from the BackgroundColor property. 
- If *NoColor* is selected the user should use *SystemColors.Window*. 
- The *FontControl* helper class doesn’t expose the *ForegroundColorType* property. Instead it implements the color selection algorithm internally (i.e. return correct color according to the type property). 
+- *BackgroundColorType* – The background color type. Valid values are RGB and NoColor. 
+If *RGB* is selected, the user should get the color from the BackgroundColor property. 
+If *NoColor* is selected the user should use *SystemColors.Window*. 
+The *FontControl* helper class doesn’t expose the *ForegroundColorType* property. Instead it implements the color selection algorithm internally (i.e. return correct color according to the type property). 
  Property Identifier: UI_PKEY_FontProperties_BackgroundColorType
 
-  - *DeltaSize* – Indicated whether the “Grow Font” or “Shrink Font” buttons were pressed. This property is only available as part of the *ChangedProperties* property and is not exposed by the *FontControl* helper class. 
+- *DeltaSize* – Indicated whether the “Grow Font” or “Shrink Font” buttons were pressed. This property is only available as part of the *ChangedProperties* property and is not exposed by the *FontControl* helper class. 
  Property Identifier: UI_PKEY_FontProperties_DeltaSize
 
  
@@ -237,7 +239,7 @@ private void UpdateRichTextBox(IPropertyStore propertyStore)
 
 <br/>
 
-  - Updating FontControl when text selection changes in RichTextBox:
+- Updating FontControl when text selection changes in RichTextBox:
 ```
 private void richTextBox1_SelectionChanged(object sender, EventArgs e)
 {

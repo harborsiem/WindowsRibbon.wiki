@@ -1,4 +1,4 @@
-# Introduction, Background on the windows ribbon
+## Introduction, Background on the windows ribbon
 
 So, here is the plan: 
 I’ll write a series of posts regarding using the Windows Ribbon with .NET WinForms.

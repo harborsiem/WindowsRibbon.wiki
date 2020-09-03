@@ -1,3 +1,5 @@
+## RibbonTools Basics
+
 **RibbonTools** is a toolchain for designing, building and previewing your Windows Ribbon project. This tool does support not only the .NET languages C# and Visual Basic, rather than languages like C++ and others.
 
 Go to the Releases page of this [GitHub](https://github.com/harborsiem/WindowsRibbon) repository and copy and unzip the latest version of "msi.zip" to your computer. Install the unzipped files "Ribbon.msi" and "RibbonTools.msi". You have also to install the Microsoft Windows SDK and the Visual Studio C++ Tools.
@@ -7,7 +9,7 @@ Go to the Releases page of this [GitHub](https://github.com/harborsiem/WindowsRi
 
 Now start the RibbonTools GUI application from the Windows start menu.
 
-## RibbonTools Settings
+### RibbonTools Settings
 
 In the Settings dialog one can set options for building the ribbon files. Also, one can set the default size of the “RibbonTools” Application. The settings are stored in your local AppData directory “RibbonTools\Settings.xml”.
 The paths of the Microsoft compiler and linker tools are auto detected on the first run of the tool. When the default value of “Auto update Tools Path” is set, then the linker path is updated automatically if necessary on every start of the RibbonTools. Normally the user has nothing to do with this stuff.
@@ -16,7 +18,7 @@ When you are using RibbonTools for a project written in C++ or some other langua
 If your Ribbon application should only run on Windows 8 or newer, then you can select “Allow *.png Images” for the ribbon image files in the markup.
 For C++ or some other languages, it might be useful to set another ResourceName (Property ResourceIdentifier in the Ribbon class). This is not recommended when you use the ribbon.dll with C# or Visual Basic.
 
-## RibbonTools from command line
+### RibbonTools from command line
 You can also use the RibbonTools from command line, batch file, … for building the ribbon files.
 The possible command parameters are listed when you call RibbonTools /?.
 

@@ -1,7 +1,9 @@
+## QuickAccessToolbar
+
 [Windows Ribbon for WinForms](https://github.com/harborsiem/WindowsRibbon) library now supports working with the ribbon quick access toolbar. 
 The result of this post is a yet another sample, “17-QuickAccessToolbar”, found on the project site.
 
-  ![](./Images/QuickAccessToolbar.png)
+ ![](./Images/QuickAccessToolbar.png)
 
 
 
@@ -116,11 +118,13 @@ This code is very similar to the code for manipulating the command list of a gal
 
 
 
-Read QAT commands list (only checked commands are in QAT.ItemsSource):
+Read QAT commands list:
 The commands id’s are in the list _checkedCommands.
-
+> !Note:  
+> Only checked commands are in QAT.ItemsSource
+<br/>
 ```
-            IUICollection qatitemsSource = QAT.ItemsSource;
+      IUICollection qatitemsSource = QAT.ItemsSource;
       List<uint> _checkedCommands = new List<uint>();
       uint count;
       object item;
@@ -140,7 +144,7 @@ The commands id’s are in the list _checkedCommands.
 Add a checked command to the QAT:
 
 ```
-            IUICollection qatitemsSource = QAT.ItemsSource;
+       IUICollection qatitemsSource = QAT.ItemsSource;
        qatitemsSource.Add(new GalleryCommandPropertySet()
            { CommandID = Cmd.cmdSensorsInRibbon });
 ```

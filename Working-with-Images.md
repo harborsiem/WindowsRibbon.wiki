@@ -1,3 +1,5 @@
+## Working with Images
+
 In this post we’ll review the ribbon framework images terminology and see how to set images both statically and dynamically in your WinForms application.
 
 More details can be found at [Specifying Ribbon Image Resources](https://docs.microsoft.com/en-us/windows/win32/windowsribbon/windowsribbon-imageformats) on MSDN.
@@ -24,7 +26,7 @@ High Contrast is a windows accessibility feature designed for people who have vi
 The mode’s main affect is changing the system colors, so that near colors have high contrast. 
 Now, in order to support high contrast mode in your application, the ribbon framework exposes two extra properties: *LargeHighContrastImage* and *SmallHighContrastImage* which allows you to set images specifically for this mode. Here is an example of how an application usually looks in high contrast mode:
 
-  ![](./Images/Images1.png)
+ ![](./Images/Images1.png)
 
 
 
@@ -66,7 +68,7 @@ If you don’t specify all these images, the ribbon framework will use the avail
 **Setting Images Dynamically** 
 In this section we’ll see how to dynamically set the images for a button. The end result will look like this:
 
-  ![](./Images/Images2.png)
+ ![](./Images/Images2.png)
 
 This time the image doesn’t help, you need to run it yourself to see the code at work. 
 The “Swap Once” button demonstrates the simplest way to set the *LargeImage* property programmatically. 

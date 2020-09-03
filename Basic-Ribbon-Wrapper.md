@@ -1,4 +1,4 @@
-# Basic Ribbon Wrapper
+## Basic Ribbon Wrapper
 
 Today we will start looking at some code, but before we begin you might want to know where to find it.
 
@@ -46,7 +46,7 @@ To initialize a ribbon in your application you need to do the following:
 
 6. The IUIApplication interface supply a callback for the ribbon framework to call when it needs a command handler, for handling commands (represented as buttons, combos and the other usual controls).
 
-7.  Call [framework.LoadUI](https://docs.microsoft.com/en-us/windows/win32/api/uiribbon/nf-uiribbon-iuiframework-loadui) which loads the pre-compiled resource and shows the actual ribbon.
+7. Call [framework.LoadUI](https://docs.microsoft.com/en-us/windows/win32/api/uiribbon/nf-uiribbon-iuiframework-loadui) which loads the pre-compiled resource and shows the actual ribbon.
 
 **What have I done, up until now?** 
 

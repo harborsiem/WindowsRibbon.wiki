@@ -1,7 +1,9 @@
+## RecentItems
+
 [Windows Ribbon for WinForms](https://github.com/harborsiem/WindowsRibbon) library now supports working with recent items in the application menu. 
 The result of this post is a yet another sample, “16-RecentItems”, found on the project site.
 
-  ![](./Images/RecentItems.png)
+ ![](./Images/RecentItems.png)
 
 
 
@@ -170,8 +172,8 @@ void _recentItems_ExecuteEvent(object sender, ExcecuteEventArgs e)
 I know, some explanations are in order. 
 The *ExecuteEvent* event is called on two occasions:
 
-1.	When the user clicks on one of the items.
-2.	When the user changes the pinned status of several items and then closes the menu (either by selecting one of the items or by clicking outside the menu).
+1. When the user clicks on one of the items.
+2. When the user changes the pinned status of several items and then closes the menu (either by selecting one of the items or by clicking outside the menu).
 
 
 

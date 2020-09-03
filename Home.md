@@ -11,5 +11,7 @@ RibbonTools.exe can also called from command line with parameters. (RibbonTools 
 
 ***
 
-See documentation: [WindowsRibbon.pdf](https://github.com/harborsiem/WindowsRibbon/tree/master/Documentation/WindowsRibbon.pdf)
+See documentation in this Wiki (**Table of contents** on the right sidebar)
+
+
 

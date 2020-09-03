@@ -1,4 +1,4 @@
-# First WinForms Ribbon Application
+## First WinForms Ribbon Application
 
 So, let’s see how to use the Ribbon class to add ribbon support to an empty WinForms application.
 

@@ -1,42 +1,44 @@
+## DropDownColorPicker
+
 [Windows Ribbon for WinForms](https://github.com/harborsiem/WindowsRibbon) library now supports *DropDownColorPicker* control. 
 The result of this post is a yet another sample, “11-DropDownColorPicker”, found on the project site.
 
-  ![](./Images/ColorPicker1.png)
+ ![](./Images/ColorPicker1.png)
 
 
 
 **DropDownColorPicker Control** 
 The drop-down color picker looks like this:
 
-  ![](./Images/ColorPicker2.png)
+ ![](./Images/ColorPicker2.png)
 
 
 
 **DropDownColorPicker Properties** (with internal details)
 Following is the list of properties which are unique for *DropDownColorPicker* control. The rest of the properties have been reviewed in previous posts.
 
-  - *Color* – The selected color. 
+- *Color* – The selected color. 
  Property Identifier: UI_PKEY_Color
 
-  - *ColorType* – The type of selected color. Can be: NoColor, Automatic or RGB (meaning specific color). 
+- *ColorType* – The type of selected color. Can be: NoColor, Automatic or RGB (meaning specific color). 
  Property Identifier: UI_PKEY_ColorType
 
-  - *AutomaticColorLabel* – Defines the label for the “Automatic” color button. 
+- *AutomaticColorLabel* – Defines the label for the “Automatic” color button. 
  Property Identifier: UI_PKEY_AutomaticColorLabel
 
-  - *MoreColorsLabel* – Defines the label for the “More colors…” button. 
+- *MoreColorsLabel* – Defines the label for the “More colors…” button. 
  Property Identifier: UI_PKEY_MoreColorsLabel
 
-  - *NoColorLabel* – Defines the label for the “No color” button. 
+- *NoColorLabel* – Defines the label for the “No color” button. 
  Property Identifier: UI_PKEY_NoColorLabel
 
-  - *RecentColorsCategoryLabel* – Defines the label for the “Recent colors” category. 
+- *RecentColorsCategoryLabel* – Defines the label for the “Recent colors” category. 
  Property Identifier: UI_PKEY_RecentColorsCategoryLabel
 
-  - *StandardColorsCategoryLabel* – Defines the label for the “Standard colors” category. 
+- *StandardColorsCategoryLabel* – Defines the label for the “Standard colors” category. 
  Property Identifier: UI_PKEY_StandardColorsCategoryLabel
 
-  - *ThemeColorsCategoryLabel* – Defines the label for the “Theme colors” category. 
+- *ThemeColorsCategoryLabel* – Defines the label for the “Theme colors” category. 
  Property Identifier: UI_PKEY_ThemeColorsCategoryLabel
 
 >!Note:  

@@ -1,12 +1,14 @@
+## ApplicationModes
+
 [Windows Ribbon for WinForms](https://github.com/harborsiem/windowsribbon) library now supports Application Modes. 
 The result of this post is a yet another sample, “13-ApplicationModes”, found on the project site.
 
 
 
-  ![](./Images/ApplicationMode1.png)
+ ![](./Images/ApplicationMode1.png)
 <br/>
 <br/>
-![](./Images/ApplicationMode2.png)
+ ![](./Images/ApplicationMode2.png)
 
 
 

@@ -1,3 +1,5 @@
+## Changing Ribbon Colors
+
 **Introduction to the feature** 
 The feature I want to talk about today is how to change the ribbon general colors. Note that you can’t change the colors of a specific ribbon item, only the entire ribbon.
 
@@ -11,7 +13,7 @@ There are 3 colors we can change:
 
 Here is an example of a colored ribbon:
 
-  ![](./Images/RibbonColor.png)
+ ![](./Images/RibbonColor.png)
 
 
 

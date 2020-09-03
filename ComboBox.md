@@ -1,33 +1,33 @@
-**ComboBox Control**
+## ComboBox
 A ribbon ComboBox control is basically the normal ComboBox control that we all love, but with the additional feature of dividing the items into categories. A category is not an item and cannot be selected from the ComboBox. It is only used to organized the items.
 
-  ![](./Images/ComboBox.png)
+ ![](./Images/ComboBox.png)
 
 **ComboBox Properties** 
 Every ribbon control has properties that defines the way it looks and behaves. Here is a quick review of ComboBox properties, divided into logical groups:
 
 **ComboBox Value Related Properties** (with internal details)
 
--  *ItemsSource* – The list of ComboBox items. It is exposed as an *IUICollection* where every element in the collection is of type: *IUISimplePropertySet*. More on this later. 
+- *ItemsSource* – The list of ComboBox items. It is exposed as an *IUICollection* where every element in the collection is of type: *IUISimplePropertySet*. More on this later. 
  Property Identifier: UI_PKEY_ItemsSource
 
--  *Categories* – The list of categories. Also exposed as an *IUICollection* of *IUISimplePropertySet* elements. 
+- *Categories* – The list of categories. Also exposed as an *IUICollection* of *IUISimplePropertySet* elements. 
  Property Identifier: UI_PKEY_Categories
 
--  *SelectedItem* – The index of the selected item in the ComboBox. If nothing is selected returns *UI_Collection_InvalidIndex*, which is a fancy way to say -1. 
+- *SelectedItem* – The index of the selected item in the ComboBox. If nothing is selected returns *UI_Collection_InvalidIndex*, which is a fancy way to say -1. 
  Property Identifier: UI_PKEY_SelectedItem
 
--  *StringValue* – The current string in the ComboBox. This can be a string that isn’t one of the possible items in the ComboBox, in case the ComboBox has *IsEditable* set to true. 
+- *StringValue* – The current string in the ComboBox. This can be a string that isn’t one of the possible items in the ComboBox, in case the ComboBox has *IsEditable* set to true. 
  Property Identifier: UI_PKEY_StringValue
 
-​    **ComboBox Appearance Related Properties**
+**ComboBox Appearance Related Properties**
 
--  *RepresentativeString* – A string that represents the common value for the ComboBox. This is used to calculate the width of the ComboBox, so you should set here the longest string you forecast. Note that it doesn’t have to be an actual value, it can be also: “XXXXXXXX”. 
- Property Identifier: UI_PKEY_RepresentativeString
+- *RepresentativeString* – A string that represents the common value for the ComboBox. This is used to calculate the width of the ComboBox, so you should set here the longest string you forecast. Note that it doesn’t have to be an actual value, it can be also: “XXXXXXXX”. 
+Property Identifier: UI_PKEY_RepresentativeString
 
-​    **Common Appearance & Image Properties**
+**Common Appearance & Image Properties**
 
-  See these sections at [Windows Ribbon for WinForms, Part 7 – Spinner](Spinner)
+See these sections at [Windows Ribbon for WinForms, Spinner](Spinner)
 
 **Using ComboBox – Ribbon Markup** 
 As always, a command should be defined:
@@ -63,8 +63,8 @@ The views section:
 
   
 
-  **Using ComboBox – Code Behind** 
-  In a similar way to the spinner control, I’ve created a helper classes that encapsulates the interaction between the ComboBox and ribbon framework. To use the ComboBox, create a *RibbonComboBox* instance, passing to the constructor the *Ribbon* instance and command ID of the ComboBox:
+**Using ComboBox – Code Behind** 
+In a similar way to the spinner control, I’ve created a helper classes that encapsulates the interaction between the ComboBox and ribbon framework. To use the ComboBox, create a *RibbonComboBox* instance, passing to the constructor the *Ribbon* instance and command ID of the ComboBox:
 
 ```
 private RibbonItems _ribbonItems;

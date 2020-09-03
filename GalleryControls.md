@@ -1,3 +1,4 @@
+## DropDownGallery, SplitButtonGallery and InRibbonGallery
 In this post I’ll show you how to use the different galleries available with the Windows Ribbon Framework.
 
 The result of this post is a new sample named “09-Galleries” that you can find on the [Windows Ribbon for WinForms](https://github.com/harborsiem/WindowsRibbon) project page. It looks like this:

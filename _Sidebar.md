@@ -1,4 +1,5 @@
 # Table of contents
+* [Preamble](Preamble)
 * Basics
    * [Introduction, Background on the windows ribbon](Introduction)
    * [Basic Ribbon Wrapper](Basic-Ribbon-Wrapper)

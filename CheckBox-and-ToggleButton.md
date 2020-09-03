@@ -1,8 +1,8 @@
-**CheckBox and ToggleButton** 
+## CheckBox and ToggleButton 
 In short, I’ve added support for *CheckBox* and *ToggleButton* ribbon controls. 
 A new sample, named “10-CheckBox” has been added to the project site. The result look like this:
 
-  ![](./Images/ToggleButton.png)
+ ![](./Images/ToggleButton.png)
 
 
 

@@ -1,8 +1,10 @@
+## Specifying Ribbon Commands
+
 The Windows Ribbon Framework uses a strict separation between presentation and command logic. This is somewhat similar to how you can separate presentation (Controls) and actions (TActionList and TAction components) in the RibbonTools. The Ribbon Framework takes this a step further: you **must** specify commands for every action a user can take.
 
 Commands can be used by multiple Ribbon controls. For example, in WordPad, the **Paste** command is used in multiple places:
 
-  ![](./Images/RibbonTools/PasteButton.gif)
+ ![](./Images/RibbonTools/PasteButton.gif)
 
 - On the ribbon, when the top part of the big **Paste** button is clicked.
 - On the ribbon, when the bottom part of the big **Paste** button is clicked, and the **Paste** menu option is selected.
@@ -10,19 +12,19 @@ Commands can be used by multiple Ribbon controls. For example, in WordPad, the *
 
 This allows you to reuse the same command in multiple places. All captions, images and hints are specified at the Command level. You link commands to one or more ribbon controls to make those captions and images appear on the ribbon.
 
-## Adding and Removing Commands
+### Adding and Removing Commands
 
 Using the Commands toolbar in the RibbonTools, you can add and remove commands as well as reorder or search them:
 
-  ![](./Images/RibbonTools/Commands_Add.png)
+ ![](./Images/RibbonTools/Commands_Add.png)
 
 You can also use the right-click menu or keyboard shortcuts (Shift+Ctrl+Ins, Ctrl+Del, Ctrl+Up and Ctrl+Down). When you remove a command, and one or more controls use this command, you will get a warning. Removing the command will make those controls unusable.
 
-## Command Properties
+### Command Properties
 
 Each command has the following properties:
 
-  ![](./Images/RibbonTools/Commands_Props.png)
+ ![](./Images/RibbonTools/Commands_Props.png)
 
 In the picture above, you can see that the “Command Properties” pane is constructed like a DataGridView. There are the header names “Property, Value, ID and Symbol” at the top of each column. For each row on the left there are all properties for the command. Normally we only use the “**Value**” for the properties. For the property “**Name**” we also use the **ID** which is auto generated. The Property “**Comment**” is used in the *.h file after running the UICC compiler. But it is also used as a Visual Studio IntelliSense information in the generated *.cs or *.vb source file.
 
@@ -34,12 +36,12 @@ In the picture above, you can see that the “Command Properties” pane is cons
        
 
 - **Label Description**: a longer description of the command. This description is only used when the command is used in the right side of the application menu:
-  ![](./Images/RibbonTools/LabelTitle.gif)
+ ![](./Images/RibbonTools/LabelTitle.gif)
 
 In this example, the **Label Title** of the highlighted command on the right is "&Rich Text document", and the **Description** is "Save the document in the Rich Text format.".
        
 - **Tooltip Title**: the title of the tooltip (hint) that appear when the user hovers the mouse over the command. This title is displayed in bold at the top of the tooltip:
-  ![](./Images/RibbonTools/Paste1.gif)
+ ![](./Images/RibbonTools/Paste1.gif)
 
 - **Tooltip Description**: the description of the tooltip as it appears below the title.
        
@@ -51,7 +53,7 @@ In this example, the **Label Title** of the highlighted command on the right is 
 - **Comment**: this comment is placed in the Header file after the constant for this command. It is also used for a Visual Studio IntelliSense information for the ribbon control which is connected to this command.
 
 
-## Command Images
+### Command Images
 
 You can specify up to 4 sets of images for each command. You can specify images for when the command is displayed in Small or in Large mode (for example, as a Small or a Large button on the ribbon). You can also specify additional images for when Windows is running in High-Contrast mode (again both Small and Large images).
 
@@ -59,7 +61,7 @@ Each image should be a 32-bit BMP image containing an Alpha channel. The Alpha c
 
 Every command should have at least one small and one large image (unless the command is only ever displayed in Large or in Small mode, in which case you can omit one of the images). The small image should be 16x16 pixels in size, and the large image should be 32x32 pixels in size. These images are used when Windows is running at the standard screen resolution of 96 dpi (dots per inch). When a user increases the screen resolution in Windows, these images will be scaled up, which can result in blurry edges and lower quality:
 
-  ![](./Images/RibbonTools/Paste3.gif)![](./Images/RibbonTools/Paste4.gif)
+ ![](./Images/RibbonTools/Paste3.gif)![](./Images/RibbonTools/Paste4.gif)
     **96 dpi**          **144 dpi (150%)** 
 
 
@@ -75,8 +77,8 @@ To improve the quality at higher dpi settings, you can specify additional images
 
 The WordPad template uses additional images for all these resolutions. As a result, the ribbon images will look better (sharper) in higher resolutions:
 
-  ![](./Images/RibbonTools/Paste4.gif)![](./Images/RibbonTools/Paste5.gif)
-  **144 dpi with scaling**   **144 dpi with additional  images**  
+ ![](./Images/RibbonTools/Paste4.gif)![](./Images/RibbonTools/Paste5.gif)
+**144 dpi with scaling**   **144 dpi with additional  images**  
 
 
 
@@ -91,17 +93,17 @@ Now, when you build your project, it will be DPI aware and will look better at h
 
 For more information about image guidelines, see the [MSDN documentation](https://docs.microsoft.com/en-us/windows/win32/windowsribbon/windowsribbon-imageformats).
 
-## Specifying Images
+### Specifying Images
 
 For each set of images (Small, Large, High-Contrast), the RibbonTools shows the following frame:
 
-  ![](./Images/RibbonTools/Small_Images.png)
+ ![](./Images/RibbonTools/Small_Images.png)
 
 You can add, remove and edit the image properties here. When you add an image, you can specify a BMP or PNG file. These should be 32-bit image files with an Alpha channel. The RibbonTools will automatically convert a PNG file to a 32-bit BMP file. When you open a file that is not located inside your Ribbon project directory, it will be copied to a "Res" subdirectory under the Ribbon project directory.
 
 Each image has the following properties, which you can open by double-clicking the image or clicking the "Edit" button:
 
-  ![](./Images/RibbonTools/EditImage.png)
+ ![](./Images/RibbonTools/EditImage.png)
 
 - **Image File**: the name of the image file, relative to the project directory.
 - **Minimum target resolution**: one of the 4 target resolutions mentioned above, or "auto" for the default resolution.
@@ -110,11 +112,11 @@ Each image has the following properties, which you can open by double-clicking t
 
 Specifying multiple images for different resolutions can become a bit tedious. That's why the Add button also has a drop-down menu that lets you add multiple images at once:
 
-  ![](./Images/RibbonTools/AddImages.gif)
+ ![](./Images/RibbonTools/AddImages.gif)
 
 The mouse click will open the File Open dialog box again, but you can select multiple image files now. For Small Images, these should be 16x16, 20x20, 24x24 or 32x32 pixels in size. For Large Images, these should be 32x32, 40x40, 48x48 or 64x64 pixels in size. The RibbonTools will automatically set the "Minimum target resolution" of each image, based on the image dimensions.
 
-## Some Tips
+### Some Tips
 
 We finish this section with some tips:
 
@@ -132,6 +134,6 @@ We finish this section with some tips:
   - etc...
 
 - You should also specify small images for ribbon groups. These will be shown when the user reduces the width of the ribbon and the group collapses into a popup:
-  ![](./Images/RibbonTools/Popups.gif)
-  
+ ![](./Images/RibbonTools/Popups.gif)
+
   

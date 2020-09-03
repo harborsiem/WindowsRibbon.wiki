@@ -1,3 +1,5 @@
+## The Ribbon class
+
 The Ribbon class is the main class for the user when using the Windows Forms Designer (WinForms Designer) and when writing the Code-behind for the markup file. Ribbon class is derived from System.Windows. Forms.Control. The Ribbon must be placed directly to a Windows Form by the WinForms Designer with Top docking.
 
 **Design time Properties:**
