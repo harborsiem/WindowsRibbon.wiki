@@ -36,11 +36,13 @@ In the picture above, you can see that the “Command Properties” pane is cons
        
 
 - **Label Description**: a longer description of the command. This description is only used when the command is used in the right side of the application menu:
+
  ![](./Images/RibbonTools/LabelTitle.gif)
 
 In this example, the **Label Title** of the highlighted command on the right is "&Rich Text document", and the **Description** is "Save the document in the Rich Text format.".
        
 - **Tooltip Title**: the title of the tooltip (hint) that appear when the user hovers the mouse over the command. This title is displayed in bold at the top of the tooltip:
+
  ![](./Images/RibbonTools/Paste1.gif)
 
 - **Tooltip Description**: the description of the tooltip as it appears below the title.
@@ -48,6 +50,7 @@ In this example, the **Label Title** of the highlighted command on the right is 
        
 
 - **Keytip**: the keytip or key sequence that is used to access the command using the Alt key. This keytip appears when the user presses the Alt key to navigate the ribbon:
+
   ![](./Images/RibbonTools/Paste2.gif)
 
 - **Comment**: this comment is placed in the Header file after the constant for this command. It is also used for a Visual Studio IntelliSense information for the ribbon control which is connected to this command.
@@ -62,6 +65,7 @@ Each image should be a 32-bit BMP image containing an Alpha channel. The Alpha c
 Every command should have at least one small and one large image (unless the command is only ever displayed in Large or in Small mode, in which case you can omit one of the images). The small image should be 16x16 pixels in size, and the large image should be 32x32 pixels in size. These images are used when Windows is running at the standard screen resolution of 96 dpi (dots per inch). When a user increases the screen resolution in Windows, these images will be scaled up, which can result in blurry edges and lower quality:
 
  ![](./Images/RibbonTools/Paste3.gif)![](./Images/RibbonTools/Paste4.gif)
+
     **96 dpi**          **144 dpi (150%)** 
 
 
@@ -78,6 +82,7 @@ To improve the quality at higher dpi settings, you can specify additional images
 The WordPad template uses additional images for all these resolutions. As a result, the ribbon images will look better (sharper) in higher resolutions:
 
  ![](./Images/RibbonTools/Paste4.gif)![](./Images/RibbonTools/Paste5.gif)
+
 **144 dpi with scaling**   **144 dpi with additional  images**  
 
 
