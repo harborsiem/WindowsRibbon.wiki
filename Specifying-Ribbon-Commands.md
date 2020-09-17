@@ -46,12 +46,11 @@ In this example, the **Label Title** of the highlighted command on the right is 
  ![](./Images/RibbonTools/Paste1.gif)
 
 - **Tooltip Description**: the description of the tooltip as it appears below the title.
-       
-       
+
 
 - **Keytip**: the keytip or key sequence that is used to access the command using the Alt key. This keytip appears when the user presses the Alt key to navigate the ribbon:
 
-  ![](./Images/RibbonTools/Paste2.gif)
+ ![](./Images/RibbonTools/Paste2.gif)
 
 - **Comment**: this comment is placed in the Header file after the constant for this command. It is also used for a Visual Studio IntelliSense information for the ribbon control which is connected to this command.
 
@@ -66,7 +65,7 @@ Every command should have at least one small and one large image (unless the com
 
  ![](./Images/RibbonTools/Paste3.gif)![](./Images/RibbonTools/Paste4.gif)
 
-    **96 dpi**          **144 dpi (150%)** 
+**96 dpi**          **144 dpi (150%)** 
 
 
 
