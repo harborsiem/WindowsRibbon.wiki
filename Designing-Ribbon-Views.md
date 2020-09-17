@@ -37,6 +37,7 @@ A lot of elements in the tree share some common properties:
 - **Command**: the command associated with the element. This is one of the commands you [specified earlier](Specifying-Ribbon-Commands). Among other things, the command determines the caption to use for the element/control.
 
 - **Application Modes**: The Ribbon Framework has a concept of application modes. Application modes allow you to make the availability of certain controls dependent on one or more modes. You can define up to 32 application modes, which are just numbered 0 … 31. WordPad defines 2 application modes: The Standard mode (0) and the Print Preview mode (1). In Print Preview mode, the **Home** and **View** tabs are hidden, and a different tab **Print Preview** is shown. To specify application modes for a control, lock the arrow button at the right of the edit control:
+
  ![](./Images/RibbonTools/ApplicationMode1.gif)
 
 Then, you can select to which application modes the control applies:

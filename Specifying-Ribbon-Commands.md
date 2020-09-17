@@ -134,6 +134,6 @@ We finish this section with some tips:
   - etc...
 
 - You should also specify small images for ribbon groups. These will be shown when the user reduces the width of the ribbon and the group collapses into a popup:
+
  ![](./Images/RibbonTools/Popups.gif)
 
-  

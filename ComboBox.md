@@ -77,7 +77,7 @@ public Form1()
     _comboBox2.RepresentativeString = "XXXXXXXXXXX";
 }
 ```
-> Note:  
+> !Note:  
 > We set the RepresentativeString property BEFORE the initializing the ribbon framework. This is because for some reason the framework reads this property only once, when the ribbon is initialized. This means that if you change it after initialization it will have no affect since the framework doesn’t reads this property anymore. By the way, according to the current documentation of the ribbon framework, this property is not part of the ComboBox, but as mentioned earlier, this property controls the width of the ComboBox.
 
 In the next code snippet, you can see how to use another helper class, named *GalleryItemPropertySet*. This class represents a container for properties of a single element in an *IUICollection*.
@@ -128,7 +128,7 @@ void _ChangedEvent_ChangedEvent(object sender, UICollectionChangedEventArgs e)
     MessageBox.Show("Got ChangedEvent event. Action = " + e.Action.ToString());
 }
 ```
-> Note:  
+> !Note:  
 > There is no *ChangedEvent* event for the ComboBox. Only for *IUICollection*, which is completely different.
 
 The ComboBox itself has 3 events, *ExecuteEvent*, *PreviewEvent* and *CancelPreviewEvent*. The *ExecuteEvent* event can be used as a "SelectedChange" event. See [this future post](GalleryControls).

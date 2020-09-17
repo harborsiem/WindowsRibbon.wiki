@@ -4,7 +4,7 @@
 
 Go to the Releases page of this [GitHub](https://github.com/harborsiem/WindowsRibbon) repository and copy and unzip the latest version of "msi.zip" to your computer. Install the unzipped files "Ribbon.msi" and "RibbonTools.msi". You have also to install the Microsoft Windows SDK and the Visual Studio C++ Tools.
 
-> Note:  
+> !Note:  
 > The RibbonTools requires 3 Microsoft tools for building the ribbon. These are the Microsoft Ribbon Compiler (UICC.exe), the Microsoft Resource Compiler (RC.exe) and the Microsoft Linker (Link.exe). The Ribbon Compiler, Resource Compiler comes with the Windows SDK. The Linker comes with Visual Studio C++ tools. The RibbonTools should find these tools automatically on startup. However, if it fails to do so, it will show the Settings dialog box where you can specify the location of these tools manually.
 
 Now start the RibbonTools GUI application from the Windows start menu.

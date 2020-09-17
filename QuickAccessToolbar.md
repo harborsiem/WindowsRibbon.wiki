@@ -122,7 +122,9 @@ Read QAT commands list:
 The commands id’s are in the list _checkedCommands.
 > !Note:  
 > Only checked commands are in QAT.ItemsSource
+
 <br/>
+
 ```
       IUICollection qatitemsSource = QAT.ItemsSource;
       List<uint> _checkedCommands = new List<uint>();

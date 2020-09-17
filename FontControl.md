@@ -113,6 +113,7 @@ More details on FontControl attributes can be found on [MSDN](https://docs.micro
 The following code shows the basic steps of using a ribbon FontControl which stays in sync with the selected text in a standard .NET *RichTextBox* control.
 
 <br/>
+
 - Initializing:
 
 
@@ -132,8 +133,10 @@ public Form1()
     _richFont.CancelPreviewEvent += new EventHandler<ExecuteEventArgs>(_richFont_OnCancelPreview);
 }
 ```
+
 <br/>
-  -  Setting RichTextBox properties when FontControl has changed:
+
+-  Setting RichTextBox properties when FontControl has changed:
 
 ```
 void _richFont_ExecuteEvent(object sender, ExecuteEventArgs e)
@@ -194,6 +197,7 @@ void _richFont_ExecuteEvent(object sender, ExecuteEventArgs e)
 > RichTextBox doesn’t support Subscript and Superscript natively. What it does support is setting the character offset, so this is what I use to simulate the required behavior.
 
 <br/>
+
 - Adding support for preview while changing font family and size:
 
 ```
@@ -240,6 +244,7 @@ private void UpdateRichTextBox(IPropertyStore propertyStore)
 <br/>
 
 - Updating FontControl when text selection changes in RichTextBox:
+
 ```
 private void richTextBox1_SelectionChanged(object sender, EventArgs e)
 {
