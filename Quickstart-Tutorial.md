@@ -18,6 +18,13 @@ RibbonTools.msi installs the components to the 32 Bit ProgramFiles folder Ribbon
 RibbonTools.exe will build a RibbonMarkup.ribbon file and optional other files.
 You can start the app RibbonTools from Windows Startmenu or from a command line.
 
+> !Note  
+> Sometimes the installation of the *.msi files are blocked by Windows. In this case go to the file properties and unblock the file. See picture below.
+
+ ![](./Images/msi.png)
+
+ 
+
 2. **Create a WinForms application with ribbon support**
 
 See [First WinForms Ribbon Application](First-WinForms-Ribbon-Application) in this Wiki.
