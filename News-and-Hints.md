@@ -11,8 +11,35 @@
 [Windows Ribbon Framework for Delphi](https://bilsen.com/windowsribbon/index.shtml)
 From this page you can get a very good tutorial for the Ribbon.
 
-**Hints**
+[Setting Ribbon Properties](https://www.codeproject.com/Articles/227726/The-Windows-Native-Ribbon-Part-2-Setting-Ribbon-Pr)
+
+### Hints for ApplicationModes
 
 When using ApplicationModes to a *Tab* or *Group* then you should define ApplicationMode to all Tabs and Groups in the RibbonMarkup.xml. If you don't do this you can get an Application shutdown when switching the ApplicationMode.
+
+### Hints for code behind
+
+In the Ribbon controls classes *RibbonButton*, *RibbonComboBox* etc. you have different properties dependent to the control. Some of these properties you can define in the markup at a Command. Following table will show the property names in markup and in the control classes.
+
+
+| Markup                            | Control class            |
+| --------------------------------- | ------------------------ |
+| *LabelTitle*                      | *Label*                  |
+| *LabelDescription*                | *LabelDescription*       |
+| *TooltipTitle*                    | *ToolTipTitle*           |
+| *TooltipDescription*              | *ToolTipDescription*     |
+| *Keytip*                          | *Keytip*                 |
+| *Command.SmallImages*             | *SmallImage*             |
+| *Command.LargeImages*             | *LargeImage*             |
+| *Command.SmallHighContrastImages* | *SmallHighContrastImage* |
+| *Command.LargeHighContrastImages* | *LargeHighContrastImage* |
+
+
+> !Note  
+> If you define these properties in markup, you can't read the values in the code behind of the control classes.
+
+If you want to write the listed properties in the code behind, it is recommended that you don't specify the values in the markup. You can do it in the *Load* event of the *Form* or later on. In this case it is possible to read the values in code behind.
+
+<br/>
 
 Todo ?
