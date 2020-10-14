@@ -32,15 +32,20 @@ In the picture above, you can see that the “Command Properties” pane is cons
        
   
 - **Label Title**: this is the title or caption of the command as it will appear on the ribbon or context popups. You can optionally specify an **ID** and **Symbol** for the label title. The **ID** will be a numeric identifier for the string resource for this caption in the resource file. Similarly, the **Symbol** will be the name of the constant used for this identifier. For C# or VB applications, you usually don't need to specify these values and you can leave them empty.
-       
-       
+  
+  ​     
 
 - **Label Description**: a longer description of the command. This description is only used when the command is used in the right side of the application menu:
 
  ![](./Images/RibbonTools/LabelTitle.gif)
 
 In this example, the **Label Title** of the highlighted command on the right is "&Rich Text document", and the **Description** is "Save the document in the Rich Text format.".
-       
+
+> !Note  
+> In the application "*RibbonTools*" you have to set just a "&" instead of "&amp;amp;" for setting a key shortcut in the Label Title.
+
+<br/>
+
 - **Tooltip Title**: the title of the tooltip (hint) that appear when the user hovers the mouse over the command. This title is displayed in bold at the top of the tooltip:
 
  ![](./Images/RibbonTools/Paste1.gif)

@@ -113,6 +113,11 @@ Explanation: here we define 4 different commands. Each command has properties as
 **Setting shortcuts to menu items** 
 Setting a key shortcut for a menu item is done by adding "&amp;amp;" in *LabelTitle* before the letter you want as a shortcut (similar to shortcuts in the “old” menu system), see the *LabelTitle* of “New” command for example.
 
+> !Note  
+> In the application "*RibbonTools*" you have to set just a "&" instead of "&amp;amp;" for setting a key shortcut.
+
+<br/>
+
 **Some comments about image resources in Ribbon markup** 
 The filename defined in the markup (like in *LargeImages* and *SmallImages* element), should be a valid (relative or full) path to a filename, otherwise the resource compiler (rc.exe) will output a compilation error: “error RC2135: file not found: *filename*”.
 The image file format should be BMP with 32 BPP ARGB pixel format. Many image editing programs, like Microsoft Paint do not preserve the highest order 8-bit alpha channel when saving, thus creating only 24-bit images, the result is that the image will not appear at all. 

@@ -40,6 +40,21 @@ In the Ribbon controls classes *RibbonButton*, *RibbonComboBox* etc. you have di
 
 If you want to write the listed properties in the code behind, it is recommended that you don't specify the values in the markup. You can do it in the *Load* event of the *Form* or later on. In this case it is possible to read the values in code behind.
 
+### Hints for Line breaks in String-Properties
+
+For some Ribbon Controls there are line breaks possible for the Properties Label, LabelDescription, TooltipTitle and TooltipDescription. You can set a line break in the markup or in the code behind. Line breaks are not supported in the markup with the RibbonTools yet.
+
+In the following example we have defined a Command for a RibbonButton with the name "ButtonHeatCurve".
+In Code behind you can write:
+
+```
+ButtonHeatCurve.TooltipDescription = "Heating" + (char)0xa + "Curve";
+```
+In Xml markup you can write this with a text editor to the TooltipDescription:
+```
+Heating&xA;Curve
+```
+But this is not supported by the RibbonTools.
 <br/>
 
 Todo ?
