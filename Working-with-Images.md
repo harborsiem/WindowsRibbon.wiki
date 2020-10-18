@@ -86,7 +86,7 @@ void _buttonDropA_OnExecute(object sender, ExecuteEventArgs e)
 }
 ```
 > !Note:  
-> Bitmaps they are created from a file (+.bmp) don’t have alpha transparency in the *System.Drawing.Bitmap* class. See Microsoft documentation Image.FromFile. If you need alpha transparency also for *.bmp files have a look to the source “Addons.cs”, Function “BitmapFromFile” in the RibbonTools sources.
+> Bitmaps they are created from a file (*.bmp) don’t have alpha transparency in the *System.Drawing.Bitmap* class. See Microsoft documentation Image.FromFile. If you need alpha transparency also for *.bmp files have a look to the source “AlphaBitmap.cs”, Function “BitmapFromFile” in the RibbonTools sources.
 
 
 

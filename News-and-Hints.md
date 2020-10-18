@@ -35,7 +35,7 @@ In the Ribbon controls classes *RibbonButton*, *RibbonComboBox* etc. you have di
 | *Command.LargeHighContrastImages* | *LargeHighContrastImage* |
 
 
-> !Note  
+> !Note:  
 > If you define these properties in markup, you can't read the values in the code behind of the control classes.
 
 If you want to write the listed properties in the code behind, it is recommended that you don't specify the values in the markup. You can do it in the *Load* event of the *Form* or later on. In this case it is possible to read the values in code behind.

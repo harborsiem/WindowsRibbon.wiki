@@ -41,7 +41,8 @@
    How to work with the ribbon class. Methods, Properties, Events
    * [EventLogger](Working-with-EventLogger)
    Since Windows 8: Logging ribbon events
-
+   * [UICollectionChangedEvent](Working-with-UICollectionChangedEvent)
+   How to work with the ChangedEvent in an IUICollection
 * Working with miscellany Ribbon features
    * [ApplicationModes](ApplicationModes)
    How to work with ribbon application modes.

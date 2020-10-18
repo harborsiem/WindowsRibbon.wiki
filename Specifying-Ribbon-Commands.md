@@ -41,7 +41,7 @@ In the picture above, you can see that the “Command Properties” pane is cons
 
 In this example, the **Label Title** of the highlighted command on the right is "&Rich Text document", and the **Description** is "Save the document in the Rich Text format.".
 
-> !Note  
+> !Note:  
 > In the application "*RibbonTools*" you have to set just a "&" instead of "&amp;amp;" for setting a key shortcut in the Label Title.
 
 <br/>
