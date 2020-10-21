@@ -54,4 +54,5 @@ Example shortcut file:
 |                                     |                                                              |
 | RibbonEventException | User can handle untrapped Exceptions in the other events of the Ribbon controls like Buttons ExecuteEvent. |
 | RibbonHeightChanged | This event fires when the Ribbon height changed. (since Ribbon Library 2.9.0) |
-| ViewCreated | This event fired when the view is created. |
+| ViewCreated | This event fired when the view is created. You can use it for loading the settings. |
+| ViewDestroy | This event fired when the view is in destroy. You can use it for saving the settings. |

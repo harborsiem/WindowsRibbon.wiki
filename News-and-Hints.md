@@ -55,6 +55,17 @@ In Xml markup you can write this with a text editor to the TooltipDescription:
 Heating&xA;Curve
 ```
 But this is not supported by the RibbonTools.
+
+
+### Hints for a missing TextBox in the Ribbon
+
+You can try to use a *ComboBox* with the Markup Property *IsEditable*="true"
+
+### News (21.10.2020) for the Ribbon Controls
+
+All Ribbon Controls like *RibbonButton* now have a free *Tag* Property with the type *Object*. You can use it like you want.
+There is also a new Property *CommandType* with the enum type *RibbonLib.Interop.CommandType*. This property is set by the Framework when the Framework uses this Ribbon Control in the view.
+
 <br/>
 
 Todo ?
