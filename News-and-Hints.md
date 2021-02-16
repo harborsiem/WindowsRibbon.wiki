@@ -61,6 +61,17 @@ But this is not supported by the RibbonTools.
 
 You can try to use a *ComboBox* with the Markup Property *IsEditable*="true"
 
+### Hints for a missing "Extra Label" Label in the Ribbon
+
+You can try to use a *Button* with the "Extra Label" in the Markup Property *Label*. In Code behind you have to set this *Button* Property *Enabled* = false. See Samples\CS\Mainform, Tab "Page Layout", Group3, Button cmdButtonLabel. Also have a look to the Size Definition in Group3.
+
+### Hints for special visual design with "Hidden Buttons" in the Ribbon
+
+See Samples\CS\Mainform, Tab "Page Layout", Group1, Group2, Group4. Also have a look to the Markup element *Size Definition* in the Groups.
+
+ ![Size Definitions with Hidden Buttons](./Images/SizeDefWithHiddenButtons.PNG)
+
+
 ### News (21.10.2020) for the Ribbon Controls
 
 All Ribbon Controls like *RibbonButton* now have a free *Tag* Property with the type *Object*. You can use it like you want.
