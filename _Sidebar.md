@@ -67,6 +67,7 @@
    * [Preview the Ribbon](Preview-the-Ribbon)
    * [Specifying Ribbon Commands](Specifying-Ribbon-Commands)
    * [Designing Ribbon Views](Designing-Ribbon-Views)
+   * [Convert Images to Alpha Bitmaps](Convert-Image-to-Alpha-Bitmap)
 
 * Modeling Guidelines
    * [WindowsRibbon Internals](WindowsRibbon-Internals)
