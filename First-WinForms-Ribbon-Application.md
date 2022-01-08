@@ -11,7 +11,10 @@ Create a new C# WinForms application and add a reference to our developed librar
 
 (Example based on Visual Studio 2017 or 2019:) In Solution Explorer References: choose -> Add Reference -> Assemblies -> Extensions -> Ribbon.dll
 
- ![](./Images/SelectRibbon.png)
+ > !Note  
+ > In newer versions the name of the Ribbon is: ***Windows Ribbon for .NET*** 
+
+![](./Images/SelectRibbon.png)
 
 Visual Studio Menu: Tool -> Choose Toolbox Items: Select Ribbon with Namespace RibbonLib
 

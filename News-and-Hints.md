@@ -42,7 +42,7 @@ If you want to write the listed properties in the code behind, it is recommended
 
 ### Hints for Line breaks in String-Properties
 
-For some Ribbon Controls there are line breaks possible for the Properties Label, LabelDescription, TooltipTitle and TooltipDescription. You can set a line break in the markup or in the code behind. Line breaks are not supported in the markup with the RibbonTools yet.
+For some Ribbon Controls there are line breaks possible for the Properties LabelDescription and TooltipDescription. You can set a line break in the markup by a Text Editor, in the code behind or since RibbonTools version 1.3.7 also in the RibbonTools.
 
 In the following example we have defined a Command for a RibbonButton with the name "ButtonHeatCurve".
 In Code behind you can write:
@@ -54,8 +54,10 @@ In Xml markup you can write this with a text editor to the TooltipDescription:
 ```
 Heating&xA;Curve
 ```
-But this is not supported by the RibbonTools.
-
+In RibbonTools you write to TooltipDescription:
+```
+Heating\nCurve
+```
 
 ### Hints for a missing TextBox in the Ribbon
 
