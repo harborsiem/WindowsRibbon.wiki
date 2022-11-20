@@ -79,6 +79,16 @@ See Samples\CS\Mainform, Tab "Page Layout", Group1, Group2, Group4. Also have a 
 All Ribbon Controls like *RibbonButton* now have a free *Tag* Property with the type *Object*. You can use it like you want.
 There is also a new Property *CommandType* with the enum type *RibbonLib.Interop.CommandType*. This property is set by the Framework when the Framework uses this Ribbon Control in the view.
 
+### Hints for MDI applications with the Windows Ribbon
+
+MDI is not supported by the Windows Ribbon framework directly. See an older: [MDI support](https://social.msdn.microsoft.com/Forums/SqlServer/en-US/aacd529d-e17b-47c7-84c2-d7d1f1bd4b6a/mdi-support-in-windows-ribbon-framework?forum=windowsribbondevelopment), commented by a Microsoft employee.
+
+But the only thing I know is, that one can't use the Maximize Button or a WindowState.Maximized property in the MDI Forms.
+If one want a maximized MDI Form inside the Mainform, you have to do extra effort for sizing the MDI Form.
+
+Alternatively, one can use a TabControl with some effort for closing, hiding, ....
+If there are other ideas you're welcome to write an issue or discussion
+
 <br/>
 
 Todo ?
