@@ -3,10 +3,10 @@ In this post I’ll show you how to use the different galleries available with t
 
 The result of this post is a new sample named “09-Galleries” that you can find on the [Windows Ribbon for WinForms](https://github.com/harborsiem/WindowsRibbon) project page. It looks like this:
 
-  ![](./Images/Gallery1.png)
+  ![Gallery1](./Images/Gallery1.png)
 <br/>
 <br/>
-  ![](./Images/Gallery2.png)
+  ![Gallery2](./Images/Gallery2.png)
 
 
 
@@ -74,7 +74,8 @@ Here I’ll show you how to use the *DropDownGallery* as an item gallery with a 
 
 Commands section:
 
-```
+```xml
+
 <Application.Commands>
   <Command Name='cmdTabMain' Id='1000' LabelTitle='Main' />
   <Command Name='cmdGroupDropDownGallery' Id='1001' LabelTitle='Drop Down' />
@@ -98,7 +99,8 @@ Commands section:
 </Application.Commands>
 ```
 Views section:
-```
+```xml
+
 <Application.Views>
   <Ribbon>
     <Ribbon.Tabs>
@@ -130,7 +132,8 @@ More details about *DropDownGallery* attributes can be found on [MSDN](https://d
 **Using DropDownGallery – Code Behind** 
 Create an instance of *RibbonLib.Controls.DropDownGallery* helper class and register some of its events:
 
-```
+```cs
+
 private Ribbon _ribbon = new Ribbon();
 private RibbonDropDownGallery _dropDownGallery;
 public Form1()
@@ -158,7 +161,8 @@ void _dropDownGallery_ExecuteEvent(object sender, ExecuteEventArgs e)
 
 Add items to the *DropDownGallery*:
 
-```
+```cs
+
 private void Form1_Load(object sender, EventArgs e)
 {
     FillDropDownGallery();
@@ -190,7 +194,8 @@ Here I’ll show you how to use the *SplitButtonGallery* as a command gallery.
 
 Commands section:
 
-```
+```xml
+
 <Command Name='cmdGroupSplitButtonGallery' Id='1004' LabelTitle='Split Button' />
 <Command Name='cmdSplitButtonGallery' Id='1005' LabelTitle='Brushes' >
   <Command.LargeImages>
@@ -199,7 +204,7 @@ Commands section:
 </Command>
 ```
 Views section:
-```
+```xml
 …
 <Group CommandName="cmdGroupSplitButtonGallery" SizeDefinition="OneButton">
   <SplitButtonGallery CommandName="cmdSplitButtonGallery"
@@ -218,7 +223,8 @@ More details about *SplitButtonGallery* attributes can be found on [MSDN](https:
 **Using SplitButtonGallery – Code Behind** 
 Create an instance of *RibbonLib.Controls.SplitButtonGallery* helper class.
 
-```
+```cs
+
 private Ribbon _ribbon = new Ribbon();
 private RibbonSplitButtonGallery _splitButtonGallery;
 private RibbonButton[] _buttons;
@@ -229,7 +235,8 @@ public Form1()
 }
 ```
 Add items to the *SplitButtonGallery*:
-```
+```cs
+
 private void Form1_Load(object sender, EventArgs e)
 {
     FillSplitButtonGallery();
@@ -285,12 +292,13 @@ Update (18.11.2009): The updated version of the Ribbon class provides an impleme
 Here I’ll show you how to use the *InRibbonGallery* as an item gallery. 
 Commands section:
 
-```
+```xml
+
 <Command Name='cmdGroupInRibbonGallery' Id='1006' LabelTitle='In Ribbon' />
 <Command Name='cmdInRibbonGallery' Id='1007' />
 ```
 Views section:
-```
+```xml
 …
 <Group CommandName="cmdGroupInRibbonGallery" SizeDefinition="OneInRibbonGallery">
   <InRibbonGallery CommandName="cmdInRibbonGallery" Type="Items"

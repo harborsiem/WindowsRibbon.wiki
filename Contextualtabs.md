@@ -3,7 +3,7 @@
 [Windows Ribbon for WinForms](https://github.com/harborsiem/Windowsribbon) library now supports Contextual Tabs. 
 The result of this post is a yet another sample, “14-ContextualTabs”, found on the project site.
 
- ![](/Images/ContextualTabs.png)
+ ![ContextualTabs](./Images/ContextualTabs.png)
 
 
 
@@ -33,7 +33,8 @@ More details on this subject can be found at [Displaying Contextual Tabs](https:
 **Using ContextualTabs – Ribbon Markup** 
 Following is the views section for defining contextual tabs. The commands section is straightforward.
 
-```
+```xml
+
 <Application.Views>
   <Ribbon>
     <Ribbon.ContextualTabs>
@@ -75,7 +76,8 @@ Following is an example of setting the context for a *TabGroup* thus making it v
 
 
 
-```
+```cs
+
 private Ribbon _ribbon;
 private RibbonTabGroup _tabGroupTableTools;
 private RibbonButton _buttonSelect;

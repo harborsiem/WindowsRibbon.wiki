@@ -3,7 +3,7 @@
 [Windows Ribbon for WinForms](https://github.com/harborsiem/windowsribbon) library now supports FontControl control. 
 The result of this post is a yet another sample, “12-FontControl”, found on the project site.
 
- ![](./Images/FontControl1.png)
+ ![FontControl1](./Images/FontControl1.png)
 
 
 
@@ -18,7 +18,7 @@ It has three types, each exposing a little more functionality then the other:
 
 - Rich Font
 
- ![](./Images/FontControl2.png)
+ ![FontControl2](./Images/FontControl2.png)
 
 
 
@@ -83,7 +83,8 @@ The *FontControl* helper class doesn’t expose the *ForegroundColorType* proper
 
 Commands and Views sections:
 
-```
+```xml
+
 <?xml version=‘1.0‘ encoding=‘utf-8‘?>
 <Application xmlns=‘http://schemas.microsoft.com/windows/2009/Ribbon‘>
     <Application.Commands>
@@ -117,7 +118,8 @@ The following code shows the basic steps of using a ribbon FontControl which sta
 - Initializing:
 
 
-```
+```cs
+
 private Ribbon _ribbon;
 private RibbonFontControl _richFont;
 
@@ -138,7 +140,8 @@ public Form1()
 
 -  Setting RichTextBox properties when FontControl has changed:
 
-```
+```cs
+
 void _richFont_ExecuteEvent(object sender, ExecuteEventArgs e)
 {
     // skip if selected font is not valid
@@ -200,7 +203,8 @@ void _richFont_ExecuteEvent(object sender, ExecuteEventArgs e)
 
 - Adding support for preview while changing font family and size:
 
-```
+```cs
+
 void _richFont_OnPreview(object sender, ExecuteEventArgs e)
 {
     PropVariant propChangesProperties;
@@ -245,7 +249,8 @@ private void UpdateRichTextBox(IPropertyStore propertyStore)
 
 - Updating FontControl when text selection changes in RichTextBox:
 
-```
+```cs
+
 private void richTextBox1_SelectionChanged(object sender, EventArgs e)
 {
     // update font control font

@@ -1,7 +1,7 @@
 ## Spinner 
 A Spinner control is a control that represents a decimal value (like double, only with higher resolution). The control is composed of an edit box and two buttons, for increment and decrement. Let’s try the thing with the 1000 words:
 
- ![](./Images/Spinner.png)
+ ![Spinner](./Images/Spinner.png)
 
 **Spinner Properties** 
 Every ribbon control has properties that defines the way it looks and behaves. Here is a quick review of spinner properties, divided into logical groups:
@@ -70,14 +70,16 @@ Every ribbon control has properties that defines the way it looks and behaves. H
 **Using Spinner – Ribbon Markup** 
 As always, a command should be defined:
 
-```
+```xml
+
 <Command Name="cmdSpinner"
          Id="1018"
          LabelTitle="My Spinner">
 </Command>
 ```
 The views section is also simple:
-```
+```xml
+
 <Application.Views>
   <Ribbon>
     <Ribbon.Tabs>
@@ -93,7 +95,8 @@ The views section is also simple:
 **Using Spinner – Code Behind** 
 To help us manipulate the spinner I’ve created a helper class that encapsulates all the work regarding the ribbon framework. To use it, create a *RibbonSpinner* instance, passing to the constructor the *Ribbon* instance and command ID of the spinner:
 
-```
+```cs
+
 private RibbonItems _ribbonItems;
 private RibbonSpinner _spinner;
                 
@@ -105,7 +108,8 @@ public Form1()
 }
 ```
 Now you can manipulate the spinner properties easily, by setting them on the _spinner instance, for example:
-```
+```cs
+
 private void InitSpinner()
 {
     _spinner.DecimalPlaces = 2;

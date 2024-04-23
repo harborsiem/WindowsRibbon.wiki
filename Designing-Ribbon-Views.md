@@ -2,7 +2,7 @@
 
 Now we can start with the actual design of the ribbon. The Views tab of the RibbonTools lets you design the two types of views that the Ribbon Framework supports: Ribbons and Context Popups.
 
- ![](./Images/RibbonTools/ViewGroup.png)
+ ![ViewGroup](./Images/RibbonTools/ViewGroup.png)
 
 
 
@@ -14,11 +14,11 @@ Whenever you select an element in the tree view, the right pane will show the pr
 
 The toolbar above the tree view lets you add and remove elements and reorder them:
 
- ![](./Images/RibbonTools/View_Add.png)
+ ![View_Add](./Images/RibbonTools/View_Add.png)
 
 The same commands are available through the right-click menu and some keyboard shortcuts (Ctrl+Del, Ctrl+Up and Ctrl+Down). When you click the Add button, or right-click on the tree view, a popup menu will show what kind of elements you can add to the selected element in the tree view. The list that appears depends on the selected element. For example, when you select a ribbon tab, you can only add groups:
 
- ![](./Images/RibbonTools/TabPopup.png)
+ ![TabPopup](./Images/RibbonTools/TabPopup.png)
 
 
 
@@ -26,7 +26,7 @@ But when you select a group, you can add all sorts of controls:
 
 
 
- ![](./Images/RibbonTools/GroupPopup.png)
+ ![GroupPopup](./Images/RibbonTools/GroupPopup.png)
 
 
 
@@ -38,10 +38,10 @@ A lot of elements in the tree share some common properties:
 
 - **Application Modes**: The Ribbon Framework has a concept of application modes. Application modes allow you to make the availability of certain controls dependent on one or more modes. You can define up to 32 application modes, which are just numbered 0 … 31. WordPad defines 2 application modes: The Standard mode (0) and the Print Preview mode (1). In Print Preview mode, the **Home** and **View** tabs are hidden, and a different tab **Print Preview** is shown. To specify application modes for a control, lock the arrow button at the right of the edit control:
 
- ![](./Images/RibbonTools/ApplicationMode1.gif)
+ ![ApplicationMode1](./Images/RibbonTools/ApplicationMode1.gif)
 
 Then, you can select to which application modes the control applies:
 
- ![](./Images/RibbonTools/ApplicationMode2.gif)
+ ![ApplicationMode2](./Images/RibbonTools/ApplicationMode2.gif)
 
 Here you check all the application modes in which the control must be available. In the WordPad example, you will see that the **Home** and **View** tabs are only available in mode 0, while the **Print Preview** tab is only available in mode 1.

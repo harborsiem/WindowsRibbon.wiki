@@ -20,7 +20,7 @@ Definition (from MSDN): “*The Windows Ribbon (Ribbon) framework is a rich comm
 
 In Office 2007 Microsoft introduced a new way to organize UI in an application. The problem with the old UI was that it wasn’t flexible enough to represent the majority of office features. (People actually kept asking for features that already existed but were hidden deep in the menus…)
 
- ![](./Images/MSWord2007.jpg)
+ ![MSWord2007](./Images/MSWord2007.jpg)
 
 [Microsoft Word 2007 Ribbon]
 

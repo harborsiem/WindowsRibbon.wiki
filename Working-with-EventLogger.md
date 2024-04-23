@@ -43,7 +43,8 @@ In your EventHandler for the *LogEvent* you get the *EventLoggerEventArgs* class
 
 <br/>Example:
 
-```C#
+```cs
+
 Ribbon.EventLogger.LogEvent += DiagnosticLog;
 Ribbon.EventLogger.Attach();
 ...

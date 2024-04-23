@@ -9,7 +9,7 @@ Before we get into the details, let’s build and preview the project. Choose "P
 5. Convert the xml file and the generated header file (RibbonMarkup.h) to a C# or Visual Basic (VB) source file (RibbonItems.Designer.cs or RibbonItems.Designer.vb). One of these files will be used later in your project to access the ribbon commands and controls in the code behind.
 The output of these processes will be shown at the bottom of the screen in the Output window. If all steps succeed, you can now press the Preview button on the toolbar. The RibbonTools will open the generated resource DLL and use it to create a preview form:
 
-![](./Images/RibbonTools/Preview.png)
+![Preview](./Images/RibbonTools/Preview.png)
 
 Not bad for about a minute work. With the preview form, you can test the ribbon and the application menu. Of course, nothing will happen when you press any ribbon buttons, but it will give you good idea of what the ribbon will look like in your application. The preview form also contains 4 tabs with which you can test the following functionality:
 - **Application Modes**: you can specify multiple application modes for your ribbon (we will come back to this in more detail in an other Wiki page). For example, WordPad has two application modes: the standard mode (mode 0) and a Print Preview mode (mode 1). The Print Preview mode is activated in WordPad when you select Print Preview from the application menu. You can activate Print Preview mode in the preview form by checking Application Mode 1 and unchecking Application Mode 0. Try it and see what happens.

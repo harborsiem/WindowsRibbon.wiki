@@ -14,11 +14,13 @@ So, what have changed?
 I’ve added a “Ribbon” prefix to all the ribbon controls helper classes. This is to prevent collision with the standard WinForms controls, like Button, ComboBox, etc.
 
 Yea, I know, this is why we have namespaces. However, having a WinForms project with both a button and a ribbon button is not a rare case. When this happen, the user can’t add “using RibbonLib.Controls;” so almost every other line is cluttered with “RibbonLib.Controls” prefix, for example:
-```
+```cs
+
 RibbonLib.Controls.Button ribbonButton = new RibbonLib.Controls.Button(_ribbon, commandId);
 ```
 Instead of:
-```
+```cs
+
 RibbonButton ribbonButton = new RibbonButton(_ribbon, commandId);
 ```
 
@@ -27,7 +29,8 @@ RibbonButton ribbonButton = new RibbonButton(_ribbon, commandId);
 **IUICommandHandler Implementation** 
 I’ve added a general implementation of *IUICommandHandler* (*Execute* and *UpdateProperty* functions) to the *Ribbon* class, so that these methods should not be implemented anymore by the user. This means the user doesn’t need to write anymore the following code in its *Form* class:
 
-```
+```cs
+
 public HRESULT Execute(uint commandId, ExecutionVerb verb, PropertyKeyRef key, PropVariantRef currentValue, IUISimplePropertySet commandExecutionProperties)
 {
     switch (commandId)
@@ -84,7 +87,8 @@ public HRESULT UpdateProperty(uint commandId, ref PropertyKey key, PropVariantRe
 
 The new implementation, which resides in the *Ribbon* class just delegates the call to the correct ribbon control, according to the command ID: 
 
-```
+```cs
+
 public virtual HRESULT Execute(uint commandID, ExecutionVerb verb, PropertyKeyRef key, 
                                PropVariantRef currentValue, 
                                IUISimplePropertySet commandExecutionProperties)

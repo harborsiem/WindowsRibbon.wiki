@@ -3,7 +3,7 @@
 [Windows Ribbon for WinForms](https://github.com/harborsiem/WindowsRibbon) library now supports working with recent items in the application menu. 
 The result of this post is a yet another sample, “16-RecentItems”, found on the project site.
 
- ![](./Images/RecentItems.png)
+ ![RecentItems](./Images/RecentItems.png)
 
 
 
@@ -29,14 +29,16 @@ More details can be found at [Recent Items](https://docs.microsoft.com/en-us/win
 **Using RecentItems – Ribbon Markup** 
 *Commands* section:
 
- ```
+ ```xml
+
  <Application.Commands>
   …
   <Command Name=“cmdRecentItems“ Id=“1005“ LabelTitle=“Recent Items“ />
 </Application.Commands>
  ```
  Views section:
- ```
+ ```xml
+
  <Application.Views>
   <Ribbon>
     <Ribbon.ApplicationMenu>
@@ -64,7 +66,8 @@ Things to note:
 **Using RecentItems – Code Behind** 
 Initialization:
 
-```
+```cs
+
 private Ribbon _ribbon;
 private RibbonRecentItems _ribbonRecentItems;
 
@@ -111,7 +114,8 @@ private void InitRecentItems()
 
 Responding to a click on an item:
 
-```
+```cs
+
 void _recentItems_ExecuteEvent(object sender, ExcecuteEventArgs e)
 {
     if (key.PropertyKey == RibbonProperties.RecentItems)

@@ -14,17 +14,18 @@ Create a new C# WinForms application and add a reference to our developed librar
  > !Note  
  > In newer versions the name of the Ribbon is: ***Windows Ribbon for .NET*** 
 
-![](./Images/SelectRibbon.png)
+![SelectRibbon](./Images/SelectRibbon.png)
 
 Visual Studio Menu: Tool -> Choose Toolbox Items: Select Ribbon with Namespace RibbonLib
 
- ![](./Images/ToolBoxItems.png)
+ ![ToolBoxItems](./Images/ToolBoxItems.png)
 
- ![](./Images/ChooseToolBoxItems.png)
+ ![ChooseToolBoxItems](./Images/ChooseToolBoxItems.png)
 
 Also, add to your main form (form1.cs) the following lines:
 
-```
+```cs
+
 using RibbonLib;
 using RibbonLib.Interop;
 
@@ -43,7 +44,8 @@ Add an empty file named RibbonMarkup.xml to the Visual Studio project with "Prop
 
 Set the file text to the following:
 
-```
+```xml
+
 <?xml version='1.0' encoding='utf-8'?>
 <Application xmlns='http://schemas.microsoft.com/windows/2009/Ribbon'>
   <Application.Commands>
@@ -59,7 +61,7 @@ Right click on the editor where RibbonMarkup.xml is opened and click properties,
 
 Alternative you can do it by Visual Studio Menu: XML -> Schemas...: Select http://schemas.microsoft.com/windows/2009/Ribbon with Filename UICC.xsd (UICC.xsd is in the Windows SDK bin folder). Maybe you have to add this schema first in the dialog "XML Schemas".
 
- ![](D:\GitRepos\Docs\harbor\WindowsRibbon.wiki\Images\Schemas.png)
+ ![Schemas](./Images/Schemas.png)
 
 This will [visual] assist you in the future while editing the ribbon markup file (try Ctrl+Space on the xml editor to see the ribbon markup syntax).
 
@@ -95,7 +97,7 @@ In Windows Form Designer mark to the Ribbon. Now you have to set in the Properti
 
  
 
- ![](./\Images/FirstRibbon.png)
+ ![FirstRibbon](./Images/FirstRibbon.png)
 
 > !Note:  
 > If you run your application and don’t see the ribbon, try to enlarge the window size. The windows ribbon has a feature that if the window size is too small, it doesn’t show. Unfortunately, Visual Studio default form size may be too small.

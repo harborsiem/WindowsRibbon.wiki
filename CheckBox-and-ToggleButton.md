@@ -2,7 +2,7 @@
 In short, I’ve added support for *CheckBox* and *ToggleButton* ribbon controls. 
 A new sample, named “10-CheckBox” has been added to the project site. The result look like this:
 
- ![](./Images/ToggleButton.png)
+ ![ToggleButton](./Images/ToggleButton.png)
 
 
 
@@ -10,7 +10,8 @@ A new sample, named “10-CheckBox” has been added to the project site. The re
 
 Commands and Views sections:
 
-```
+```xml
+
 <?xml version='1.0' encoding='utf-8'?>
 <Application xmlns='http://schemas.microsoft.com/windows/2009/Ribbon'>
   <Application.Commands>
@@ -50,12 +51,14 @@ Commands and Views sections:
     </Ribbon>
   </Application.Views>
 </Application>
+
 ```
 **Using CheckBox and ToggleButton – Code Behind** 
 
 Initializing:
 
-```
+```cs
+
 private Ribbon _ribbon;
 private RibbonToggleButton _toggleButton;
 private RibbonCheckBox _checkBox;
@@ -67,14 +70,17 @@ public Form1()
     _checkBox = new RibbonLib.Controls.RibbonCheckBox(_ribbon, (uint)RibbonMarkupCommands.cmdCheckBox);
     _button.ExecuteEvent += new EventHandler<ExecuteEventArgs> (_button_ExecuteEvent);
 }
+
 ```
 Update (18.11.2009): The updated version of the Ribbon class provides an implementation for *IUICommandHandler*, so the user doesn’t need to implement Execute and UpdateProperty methods anymore.
 
 Get / Set CheckBox status:
 
-```
+```cs
+
 void _button_ExecuteEvent(object sender, ExecuteEventArgs e)
 {
     MessageBox.Show("checkbox check status is: " +  _checkBox.BooleanValue.ToString());
 }
+
 ```

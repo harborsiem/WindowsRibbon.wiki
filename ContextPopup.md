@@ -3,7 +3,7 @@
 [Windows Ribbon for WinForms](https://github.com/harborsiem/WindowsRibbon) library now supports using a Context Popup. 
 The result of this post is a yet another sample, “15-ContextPopup”, found on the project site.
 
- ![](./Images/ContextPopup.png)
+ ![ContextPopup](./Images/ContextPopup.png)
 
 
 
@@ -21,7 +21,8 @@ More details can be found at [Context Popup](https://docs.microsoft.com/en-us/wi
 **Using ContextPopup – Ribbon Markup** 
 Following is an example of defining a context popup. Only the *Views* section is presented since the *Commands* section is obvious. The result of this markup is shown in the image above.
 
- ```
+ ```xml
+
  <Application.Views>
   <ContextPopup>
     <ContextPopup.MiniToolbars>
@@ -74,7 +75,8 @@ In order to show the predefined context popups I present here two ways: the reco
 <u>The recommended way</u> 
 Use the method, *Ribbon.ShowContextPopup* to show a given context popup in a certain location, usually as a response to right clicking:
 
-```
+```cs
+
 private Ribbon _ribbon;
 
 public Form1()
@@ -108,7 +110,8 @@ If you are used to program client applications in .NET you must be familiar with
 
 Following is a hack you can use to achieve this. I’ve created a *RibbonContextMenuStrip* class that inherits from *ContextMenuStrip* and hacked my way into showing the ribbon context menu instead of the .NET context menu. The advantage is that you have an easier interface for working with the ribbon context menu:
 
-```
+```cs
+
 private Ribbon _ribbon;
 private RibbonContextMenuStrip _ribbonContextMenuStrip;
 
@@ -131,7 +134,8 @@ Let’s see the “magic” in action:
 
 
 
-```
+```cs
+
 public class RibbonContextMenuStrip : ContextMenuStrip
 {
     private uint _contextPopupID;
@@ -178,7 +182,8 @@ The ribbon library now supports 3 general properties for the ribbon UI:
 
 Using these properties is as simple as:
 
-```
+```cs
+
 private void Form1_Load(object sender, EventArgs e)
 {
     _ribbon.Viewable = false;

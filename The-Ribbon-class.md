@@ -13,7 +13,8 @@ The Ribbon class is the main class for the user when using the Windows Forms Des
 
 Example shortcut file:
 
-```
+```xml
+
 <?xml version="1.0" encoding="utf-8" ?>
 <RibbonShortcutTable>
   <RibbonShortcutArray>
@@ -27,6 +28,7 @@ Example shortcut file:
 **Other public methods, properties and events:**
 
 **Methods:**
+
 | Name                                | Description                                                  |
 | ----------------------------------- | ------------------------------------------------------------ |
 |                                     |                                                              |
@@ -39,6 +41,7 @@ Example shortcut file:
 | Execute(…), UpdateProperty(…) |  In former versions of the ribbon library necessary for the user, but don’t use them now. These methods are definitions of the IUICommandHandler Interface, which is implemented in the Ribbon class.|
 
 **Properties:**
+
 | Name                                | Description                                                  |
 | ----------------------------------- | ------------------------------------------------------------ |
 |                                     |                                                              |
@@ -47,8 +50,11 @@ Example shortcut file:
 | Initialized |  Check if ribbon framework has been initialized.|
 | Minimized |  Specifies whether the ribbon is in a collapsed or expanded state.|
 | QuickAccessToolbarDock |  Specifies whether the quick access toolbar is docked at the top or at the bottom.|
+| ApplicationButtonColor | Get or set color of application button. Newer Windows version required (since Ribbon Library 2.14.0) |
+| DarkModeRibbon | Get or set Darkmode or Lightmode for the Ribbon. Newer Windows version required  (since Ribbon Library 2.14.0)|
 
 **Events:**
+
 | Name                                | Description                                                  |
 | ----------------------------------- | ------------------------------------------------------------ |
 |                                     |                                                              |

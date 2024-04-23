@@ -21,7 +21,7 @@ You can start the app RibbonTools from Windows Startmenu or from a command line.
 > !Note  
 > Sometimes the installation of the *.msi files are blocked by Windows. In this case go to the file properties and unblock the file. See picture below.
 
- ![](./Images/msi.png)
+ ![msi](./Images/msi.png)
 
  
 

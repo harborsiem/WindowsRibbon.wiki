@@ -22,7 +22,8 @@ As always, the entire code is available at [Github.com](https://github.com/harbo
 Just a reminder, our basic ribbon markup looks like this:   
 
 
-```
+```xml
+
 <?xml version='1.0' encoding='utf-8'?>
 <Application xmlns='http://schemas.microsoft.com/windows/2009/Ribbon'>
   <Application.Commands>
@@ -32,6 +33,7 @@ Just a reminder, our basic ribbon markup looks like this:
     </Ribbon>
   </Application.Views>
 </Application>
+
 ```
 
 
@@ -39,7 +41,8 @@ Just a reminder, our basic ribbon markup looks like this:
 **Defining Commands in Ribbon Markup** 
 Following is a definition of some commands in ribbon markup:
 
-```
+```xml
+
 <Application.Commands>
   <Command Name="cmdButtonNew"
            Id="1001"
@@ -97,6 +100,7 @@ Following is a definition of some commands in ribbon markup:
     </Command.SmallImages>
   </Command>
 </Application.Commands>
+
 ```
 
 Explanation: here we define 4 different commands. Each command has properties assigned either by xml attributes or child elements. We use the following (full list is available at [“Commands and Resources”](https://docs.microsoft.com/en-us/windows/win32/windowsribbon/windowsribbon-reference-elements-command) on MSDN):
@@ -128,7 +132,8 @@ Under both images elements you can put several image files in different sizes, t
 Following is a definition of the *Application.Views* part of our ribbon markup:
 
 
-```
+```xml
+
 <Application.Views>
   <Ribbon>
     <Ribbon.ApplicationMenu>
@@ -145,6 +150,7 @@ Following is a definition of the *Application.Views* part of our ribbon markup:
     </Ribbon.ApplicationMenu>
   </Ribbon>
 </Application.Views>
+
 ```
 
 Explanation: here we define an application menu that contains two menu groups and 4 buttons. The button CommandName attribute points to the command that this button should trigger upon click.
@@ -154,7 +160,8 @@ Here we will see how to handle the event of clicking of one of our menu buttons.
 
 The following code reside in our *RibbonItems.Designer.cs* code file:
 
-```
+```cs
+
 private static class Cmd 
 {
      public const uint cmdApplicationMenu = 1000;
@@ -168,13 +175,15 @@ public RibbonButton ButtonNew { get; private set; }
 public RibbonButton ButtonOpen { get; private set; }
 public RibbonButton ButtonSave { get; private set; }
 public RibbonButton ButtonExit { get; private set; }
+
 ```
 
 This is just a generated helper class, to make the code more readable. Every command ID gets a readable symbol. 
 
 Update (18.11.2009): Handling ribbon events is now as simple as normal .NET events. Implementing *IUICommandHandler* by the user is no longer required.
 
-```
+```cs
+
 private RibbonItems _ribbonItems;
 private RibbonButton _buttonNew;
 public Form1()
@@ -188,24 +197,27 @@ void _buttonNew_ExecuteEvent(object sender, ExecuteEventArgs e)
 {
     MessageBox.Show("new button pressed");
 }
+
 ```
 
 
 
 Naturally we added to the beginning of the file:
 
-```
+```cs
+
 using RibbonLib;
 using RibbonLib.Controls;
 using RibbonLib.Controls.Events;
 using RibbonLib.Interop;
+
 ```
 
 
 
 So, there you have it, a WinForms application with a Ribbon Application Menu.
 
- ![](./Images/ApplicationMenu_Button.png)
+ ![ApplicationMenu_Button](./Images/ApplicationMenu_Button.png)
 
 
 

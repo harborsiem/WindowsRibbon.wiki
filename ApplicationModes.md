@@ -5,10 +5,10 @@ The result of this post is a yet another sample, “13-ApplicationModes”, foun
 
 
 
- ![](./Images/ApplicationMode1.png)
+ ![ApplicationMode1](./Images/ApplicationMode1.png)
 <br/>
 <br/>
- ![](./Images/ApplicationMode2.png)
+ ![ApplicationMode2](./Images/ApplicationMode2.png)
 
 
 
@@ -54,7 +54,8 @@ More details on this subject can be found at [Reconfiguring the Ribbon with Appl
 **Using ApplicationModes – Ribbon Markup** 
 Following is an example of the views section where you set the ApplicationModes attribute:
 
-```
+```xml
+
 <Application.Views>
   <Ribbon>
     <Ribbon.Tabs>
@@ -84,6 +85,7 @@ Following is an example of the views section where you set the ApplicationModes 
     </Ribbon.Tabs>
   </Ribbon>
 </Application.Views>
+
 ```
 In this example we create a tab with 3 groups in it: Common, Simple and Advanced. 
 The common group should always appear so we set its *ApplicationModes* attribute to “0,1” 
@@ -100,7 +102,8 @@ Note that you have to set an ApplicationMode to each possible Element if you use
 **ApplicationModes – code behind** 
 Following are two ribbon buttons, “simple” and “advanced”, each changes the current application mode:
 
-```
+```cs
+
 private Ribbon _ribbon;
 private RibbonButton _buttonSwitchToAdvanced;
 private RibbonButton _buttonSwitchToSimple;
@@ -128,12 +131,14 @@ void _buttonSwitchToSimple_ExecuteEvent(object sender, ExcecuteEventArgs e)
 {
     _ribbon.SetModes(0);
 }
+
 ```
 
 
 The *Ribbon.SetModes* method is just a simple wrapper that converts a byte array to a compact 32bit integer and pass it to the relevant framework function:
 
-```
+```cs
+
 public void SetModes(params byte[] modesArray)
 {
     // check that ribbon is initialized
@@ -157,6 +162,7 @@ public void SetModes(params byte[] modesArray)
     // set modes
     Framework.SetModes(compactModes);        
 }
+
 ```
 
 

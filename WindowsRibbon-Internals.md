@@ -43,7 +43,7 @@ The results of all these changes are:
 
 <u>**Properties Providers Class Diagram**</u>
 
- ![](./Images/ClassDiagram1.png)
+ ![ClassDiagram1](./Images/ClassDiagram1.png)
 
 ****
 
@@ -51,13 +51,13 @@ The results of all these changes are:
 
 **<u>Events Providers Class Diagram</u>**
 
- ![](./Images/ClassDiagram2.png)
+ ![ClassDiagram2](./Images/ClassDiagram2.png)
 
 
 
 **<u>Ribbon Controls Class Diagram</u>**
 
- ![](./Images/ClassDiagram3.png)
+ ![ClassDiagram3](./Images/ClassDiagram3.png)
 
 
 

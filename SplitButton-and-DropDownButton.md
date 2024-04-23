@@ -9,7 +9,7 @@ Today I’ll show you how to use the following ribbon features inside a WinForms
 
 The result of this post looks like this:
 
- ![](./Images/ApplicationMenu_SplitButton.png)
+ ![ApplicationMenu_SplitButton](./Images/ApplicationMenu_SplitButton.png)
 
 
 
@@ -27,7 +27,8 @@ The common use for a *SplitButton* is when you want to expose a set of items whi
 **Using SplitButton and DropDownButton in Ribbon Application Menu** 
 The commands markup is the same as before, just define some command to be listed later in the Application.Views markup. For example:
 
-```
+```xml
+
 <Command Name="cmdButtonDropA"
     Id="1008"
     LabelTitle="Drop A"
@@ -49,7 +50,8 @@ The commands markup is the same as before, just define some command to be listed
 ```
 The relevant views markup is defined as follows:
 
-```
+```xml
+
 <DropDownButton CommandName='cmdDropDownButton'>
   <MenuGroup Class='MajorItems'>
     <Button CommandName='cmdButtonDropA' />
@@ -78,7 +80,8 @@ A menu group is a collection of menu items inside the application menu. the most
 
 If you just want a simple separator between menu items you use a *MenuGroup* that is not attached to any command.
 
-```
+```xml
+
 <MenuGroup>
   …
 </MenuGroup>

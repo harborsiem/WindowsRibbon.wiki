@@ -47,11 +47,13 @@ For some Ribbon Controls there are line breaks possible for the Properties Label
 In the following example we have defined a Command for a RibbonButton with the name "ButtonHeatCurve".
 In Code behind you can write:
 
-```
+```cs
+
 ButtonHeatCurve.TooltipDescription = "Heating" + (char)0xa + "Curve";
 ```
 In Xml markup you can write this with a text editor to the TooltipDescription:
-```
+```xml
+
 Heating&xA;Curve
 ```
 In RibbonTools you write to TooltipDescription:

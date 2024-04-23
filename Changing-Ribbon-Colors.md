@@ -13,7 +13,7 @@ There are 3 colors we can change:
 
 Here is an example of a colored ribbon:
 
- ![](./Images/RibbonColor.png)
+ ![RibbonColor](./Images/RibbonColor.png)
 
 
 
@@ -21,12 +21,14 @@ Here is an example of a colored ribbon:
 I’ve added a new method to the *RibbonLib.Ribbon* class in my [Windows Ribbon for WinForms](https://github.com/harborsiem/WindowsRibbon) library. 
 Following is an example of how to use it:
 
-```
+```cs
+
 private void Form1_Load(object sender, EventArgs e)
 {
     // set ribbon colors
     _ribbon.SetColors(Color.Wheat, Color.IndianRed, Color.BlueViolet);
 }
+
 ```
 
 
@@ -42,7 +44,8 @@ What the SetColors method actually does is:
 
 - Set the relevant properties with the converted colors values
 
-```
+```cs
+
 public void SetColors(Color background, Color highlight, Color text)
 {
     if (_framework == null)
@@ -72,6 +75,7 @@ public void SetColors(Color background, Color highlight, Color text)
                            ref textColorProp);
     propertyStore.Commit();
 }
+
 ```
 
 

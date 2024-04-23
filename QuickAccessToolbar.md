@@ -3,7 +3,7 @@
 [Windows Ribbon for WinForms](https://github.com/harborsiem/WindowsRibbon) library now supports working with the ribbon quick access toolbar. 
 The result of this post is a yet another sample, “17-QuickAccessToolbar”, found on the project site.
 
- ![](./Images/QuickAccessToolbar.png)
+ ![QuickAccessToolbar](./Images/QuickAccessToolbar.png)
 
 
 
@@ -29,7 +29,8 @@ More details can be found at [Quick Access Toolbar](https://docs.microsoft.com/e
 **Using QuickAccessToolbar – Ribbon Markup** 
 Following is an example of a views section that uses QuickAccessToolbar:
 
-```
+```xml
+
 <Application.Views>
   <Ribbon>
     <Ribbon.QuickAccessToolbar>
@@ -65,7 +66,8 @@ Another thing you can see in the markup is the use of *QuickAccessToolbar.Applic
 **Using QuickAccessToolbar – Code Behind** 
 Initialization:
 
-```
+```cs
+
 private Ribbon _ribbon;
 private RibbonQuickAccessToolbar _ribbonQuickAccessToolbar;
 
@@ -90,7 +92,8 @@ Note that the customize QAT button is optional so if you didn’t declare it you
 
 Handling the customize QAT button (“More Commands…”):
 
-```
+```cs
+
 void _ribbonQuickAccessToolbar_ExecuteEvent(object sender, ExecuteEventArgs e)
 {
     MessageBox.Show(“Open customize commands dialog..”);
@@ -100,7 +103,8 @@ The application developer should probably load a dialog that allows the user to 
 
 Manipulating commands list:
 
-```
+```cs
+
 void _buttonNew_ExecuteEvent(object sender, ExecuteEventArgs e)
 {
     // changing QAT commands list 
@@ -125,7 +129,8 @@ The commands id’s are in the list _checkedCommands.
 
 <br/>
 
-```
+```cs
+
       IUICollection qatitemsSource = QAT.ItemsSource;
       List<uint> _checkedCommands = new List<uint>();
       uint count;
@@ -145,7 +150,8 @@ The commands id’s are in the list _checkedCommands.
 
 Add a checked command to the QAT:
 
-```
+```cs
+
        IUICollection qatitemsSource = QAT.ItemsSource;
        qatitemsSource.Add(new GalleryCommandPropertySet()
            { CommandID = Cmd.cmdSensorsInRibbon });
@@ -155,7 +161,8 @@ Add a checked command to the QAT:
 
 Saving and loading ribbon settings:
 
-```
+```cs
+
 private Stream _stream;
 
 void _buttonSave_ExecuteEvent(object sender, ExecuteEventArgs e)

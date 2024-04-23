@@ -26,7 +26,7 @@ High Contrast is a windows accessibility feature designed for people who have vi
 The mode’s main affect is changing the system colors, so that near colors have high contrast. 
 Now, in order to support high contrast mode in your application, the ribbon framework exposes two extra properties: *LargeHighContrastImage* and *SmallHighContrastImage* which allows you to set images specifically for this mode. Here is an example of how an application usually looks in high contrast mode:
 
- ![](./Images/Images1.png)
+ ![Images1](./Images/Images1.png)
 
 
 
@@ -34,7 +34,8 @@ Now, in order to support high contrast mode in your application, the ribbon fram
 So we’ve mentioned that we have 4 image properties: *LargeImage*, *SmallImage*, *LargeHighContrastImage* and *SmallHighContrastImage*. And that the size of the images depends on the current system settings. 
 So, we need a way to supply the application different images for these scenarios. Here it is:
 
-```
+```xml
+
 <Command Name="cmdCut" Id="1008" LabelTitle="Cut">
   <Command.LargeImages>
     <Image Source="res/CutLargeImage32.bmp" MinDPI="96" />
@@ -75,7 +76,8 @@ The “Swap Once” button demonstrates the simplest way to set the *LargeImage*
 The “Swap Image” button demonstrates how to set the image according to the recommended size.
 
 I’ve added a new function to the *RibbonLib.Ribbon* class, named *ConvertToUIImag*e. Here is how you use it:
-```
+```cs
+
 void _buttonDropA_OnExecute(object sender, ExecuteEventArgs e)
 {
     // load bitmap from file
@@ -95,7 +97,8 @@ Large images size should be (SystemInformation.IconSize.Width x SystemInformatio
 
 Here is an example for setting an image according to windows settings:
 
-```
+```cs
+
 void _buttonDropB_OnExecute(object sender, ExecuteEventArgs e)
  {
      List<int> supportedImageSizes = new List<int>() { 32, 48, 64 };
@@ -122,7 +125,8 @@ void _buttonDropB_OnExecute(object sender, ExecuteEventArgs e)
 What *ConvertToUIImage* method actually does is creating an instance of a ribbon framework COM object named *UIRibbonImageFromBitmapFactory*, which implements *IUIImageFromBitmap*. This interface supplies a function for wrapping a given HBITMAP (handle for bitmap) as an *IUIImage* interface. 
 The ribbon image properties work with these instances of *IUIImage*. Note that the actual creation of *UIRibbonImageFromBitmapFactory* is done in the *RibbonLib.Ribbon.InitFramework* method.
 
-```
+```cs
+
 public IUIImage ConvertToUIImage(Bitmap bitmap)
 {
     if (_imageFromBitmap == null)

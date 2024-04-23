@@ -3,14 +3,14 @@
 [Windows Ribbon for WinForms](https://github.com/harborsiem/WindowsRibbon) library now supports *DropDownColorPicker* control. 
 The result of this post is a yet another sample, “11-DropDownColorPicker”, found on the project site.
 
- ![](./Images/ColorPicker1.png)
+ ![ColorPicker1](./Images/ColorPicker1.png)
 
 
 
 **DropDownColorPicker Control** 
 The drop-down color picker looks like this:
 
- ![](./Images/ColorPicker2.png)
+ ![ColorPicker2](./Images/ColorPicker2.png)
 
 
 
@@ -53,7 +53,8 @@ For more details on *DropDownColorPicker* control, check out [Drop-Down Color Pi
 
 Commands and Views sections:
 
-```
+```xml
+
 <?xml version='1.0' encoding='utf-8'?>
 <Application xmlns='http://schemas.microsoft.com/windows/2009/Ribbon'>
   <Application.Commands>
@@ -86,7 +87,8 @@ Commands and Views sections:
 
 Initializing:
 
-```
+```cs
+
 private Ribbon _ribbon;
 private RibbonDropDownColorPicker _themeColors;
 public Form1()
@@ -120,7 +122,8 @@ private void InitDropDownColorPickers()
 
 Respond to selected color event:
 
-```
+```cs
+
 void _themeColors_ExecuteEvent(object sender, ExecuteEventArgs e)
 {
     MessageBox.Show("Selected color is " + _themeColors.Color.ToString());

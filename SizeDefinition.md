@@ -8,7 +8,7 @@ Nevertheless, I’ve uploaded a new sample “18-SizeDefinition” to the projec
 
 
 
- ![](./Images/SizeDefinition.png)
+ ![SizeDefinition](./Images/SizeDefinition.png)
 
 
 
@@ -37,12 +37,14 @@ Microsoft has provided predefined common layout template so we can use them on o
 
 Reminder:
 
-```
+```xml
+
 <Group CommandName=“cmdGroupFileActions“ SizeDefinition=“ThreeButtons“>
   <Button CommandName=“cmdButtonNew“ />
   <Button CommandName=“cmdButtonOpen“ />
   <Button CommandName=“cmdButtonSave“ />
 </Group>
+
 ```
 
 The “ThreeButtons” is a name of a predefined layout template that handles the layout for 3 button controls.
@@ -87,7 +89,8 @@ Standalone means you define the layout once, under a *Ribbon.SizeDefinitions* el
 For example:
 
 Defining the named, standalone, custom layout:
-```
+```xml
+
 <Ribbon.SizeDefinitions>
   <SizeDefinition Name=“ParagraphLayout“>
     <ControlNameMap>
@@ -128,6 +131,7 @@ Defining the named, standalone, custom layout:
     </GroupSizeDefinition>
   </SizeDefinition> 
 </Ribbon.SizeDefinitions>
+
 ```
 Although this looks intimidating, this is actually pretty simple. First, the *ControlNameMap* element is a definition of placeholder’s controls used in the layout. In our example we define 9 controls.
 
@@ -138,7 +142,8 @@ Then we use the *Row* elements to specify that our layout comes in two lines (th
 In every row we use *ControlGroup* elements to specify grouping of controls. Controls which are in the same group have no spacing between them.
 
 Using the custom layout is very simple:
-```
+```xml
+
 <Group CommandName=“cmdGroupParagraph“ SizeDefinition=“ParagraphLayout“>
   <Button CommandName=“cmdDecreaseIndent“ />
   <Button CommandName=“cmdIncreaseIndent“ />
@@ -154,13 +159,15 @@ Using the custom layout is very simple:
   <Button CommandName=“cmdJustify“ />
   <Button CommandName=“cmdParagraph“ />
 </Group>
+
 ```
 
 
 <u>Inline definition</u> 
 Inline means you write the layout definition inside your actual group definition. Here is the same example, only an Inline version:
 
-```
+```xml
+
 <Group CommandName=“cmdGroupParagraph“>
   <SizeDefinition>
     <ControlNameMap>
@@ -214,4 +221,6 @@ Inline means you write the layout definition inside your actual group definition
   <Button CommandName=“cmdJustify“ />
   <Button CommandName=“cmdParagraph“ />
 </Group>
+
 ```
+

@@ -8,7 +8,7 @@ In this post I’ll review some more common ribbon features, namely:
 
 The result of this post is yet another sample application, named 04-TabGroupHelp. You can find it on the project page and it looks like this:
 
- ![](./Images/Tab_Groups.png)
+ ![Tab_Groups](./Images/Tab_Groups.png)
 
 
 
@@ -21,7 +21,8 @@ What is the help button? just another **button**. For some reason it got its own
 The commands markup is always the same, just a list of items that attach a mnemonic used by the programmer with an ID used by the ribbon framework. And some string and bitmap resources.
 As always, the interesting part lies in the *Application.Views* markup:
 
-```
+```xml
+
 <Application.Views>
   <Ribbon>
     <Ribbon.Tabs>
@@ -74,7 +75,8 @@ The code-behind for acting on these buttons is the same as in the previous posts
 **Using Help Button** 
 To use the help button just add the following to the view markup:
 
-```
+```xml
+
 <Application.Views>
   <Ribbon>
     <Ribbon.HelpButton>
