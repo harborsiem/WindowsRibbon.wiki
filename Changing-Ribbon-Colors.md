@@ -1,6 +1,6 @@
 ## Changing Ribbon Colors
 
-**Introduction to the feature** 
+**Introduction to the feature**
 The feature I want to talk about today is how to change the ribbon general colors. Note that you can’t change the colors of a specific ribbon item, only the entire ribbon.
 
 There are 3 colors we can change:
@@ -17,8 +17,8 @@ Here is an example of a colored ribbon:
 
 
 
-**How to do it?** 
-I’ve added a new method to the *RibbonLib.Ribbon* class in my [Windows Ribbon for WinForms](https://github.com/harborsiem/WindowsRibbon) library. 
+**How to do it?**
+I’ve added a new method to the *RibbonLib.Ribbon* class in my [Windows Ribbon for WinForms](https://github.com/harborsiem/WindowsRibbon) library.
 Following is an example of how to use it:
 
 ```cs
@@ -33,7 +33,7 @@ private void Form1_Load(object sender, EventArgs e)
 
 
 
-**Behind the scenes** 
+**Behind the scenes**
 What the SetColors method actually does is:
 
 - Get *IPropertyStore* interface from the *IUIFramework* (which represents the ribbon framework)
@@ -80,7 +80,7 @@ public void SetColors(Color background, Color highlight, Color text)
 
 
 
-**Color Format** 
+**Color Format**
 I didn’t dive into the colors format world, so I’ll just give a quick reference:
 
 RGB is the well-known color format that us, developers, like and understand.
@@ -89,7 +89,7 @@ RGB can be converted to HSL. This should be a common transformation. or as Micro
 
 You can find code for transforming RGB to HSL and vice versa at W3C or Wikipedia. The transformations are not lossless.
 
-Finally, HSB is converted to uint by just OR-ing the values, much like RGB to uint conversion. 
+Finally, HSB is converted to uint by just OR-ing the values, much like RGB to uint conversion.
 I’ve encapsulated all these details in a helper class named *RibbonLib.ColorHelper*.
 
 A new sample, named *07-RibbonColor*, summarize the details of this post. Find it on the project site.

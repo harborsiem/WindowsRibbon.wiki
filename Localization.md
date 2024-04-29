@@ -2,7 +2,7 @@
 
 **Add Ribbon XAML(RibbonMarkup.xml) and Localization Files (RibbonMarkup.resx)**
 
-For more details about Ribbon XAML, look at [MSDN](https://docs.microsoft.com/en-us/windows/win32/windowsribbon/-uiplat-windowsribbon-entry) or the [Samples](https://github.com/harborsiem/WindowsRibbon) mentioned above. 
+For more details about Ribbon XAML, look at [MSDN](https://docs.microsoft.com/en-us/windows/win32/windowsribbon/-uiplat-windowsribbon-entry) or the [Samples](https://github.com/harborsiem/WindowsRibbon) mentioned above.
 
  ![Localization1](./Images/Localization1.jpg)
 

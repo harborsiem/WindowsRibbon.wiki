@@ -2,17 +2,17 @@
 
 So, let’s see how to use the Ribbon class to add ribbon support to an empty WinForms application.
 
-**Step 0 – Download Windows Ribbon for WinForms** 
+**Step 0 – Download Windows Ribbon for WinForms**
 As I’ve mentioned in previous posts, you can download the code for my ribbon wrapper library along with numerous samples from [Github](https://github.com/harborsiem/WindowsRibbon).
 In this post I’ll review how to create your first, ribbon-enabled WinForms application, the result is the sample application “01-AddingRibbonSupport”, included on the site. You should also download the latest MSI setups from the [Releases](https://github.com/harborsiem/WindowsRibbon/releases) page. Unpack the msi.zip and install all *.msi files by double clicking. Maybe you get a warning during installation. This is because the msi files are not signed, but safe.
 
-**Step 1 – Reference Windows Ribbon for WinForms** 
+**Step 1 – Reference Windows Ribbon for WinForms**
 Create a new C# WinForms application and add a reference to our developed library, Ribbon.dll
 
 (Example based on Visual Studio 2017 or 2019:) In Solution Explorer References: choose -> Add Reference -> Assemblies -> Extensions -> Ribbon.dll
 
  > !Note  
- > In newer versions the name of the Ribbon is: ***Windows Ribbon for .NET*** 
+ > In newer versions the name of the Ribbon is: ***Windows Ribbon for .NET***
 
 ![SelectRibbon](./Images/SelectRibbon.png)
 
@@ -34,12 +34,13 @@ public partial class Form1 : Form
     private Ribbon _ribbon = new Ribbon();
     …
 ```
+
 > !Note  
 > Instead defining “private Ribbon _ribbon ...” you should place a Ribbon with the WinForms Designer with Dock.Top to the Form.
 
 
 
-**Step 2 – Add ribbon markup XML file** 
+**Step 2 – Add ribbon markup XML file**
 Add an empty file named RibbonMarkup.xml to the Visual Studio project with "Properties -> Build Action" = Content. One can also create the RibbonMarkup.xml by the tool *RibbonTools*. After creating one had to add this file to his project.
 
 Set the file text to the following:
@@ -65,7 +66,7 @@ Alternative you can do it by Visual Studio Menu: XML -> Schemas...: Select http:
 
 This will [visual] assist you in the future while editing the ribbon markup file (try Ctrl+Space on the xml editor to see the ribbon markup syntax).
 
-> !Note: 
+> !Note:
 > This is the moment where some of you will discover they didn’t install [Windows 7 SDK](https://developer.microsoft.com/en-us/windows/downloads/sdk-archive) or a newer Windows SDK, so go ahead and fix it, I’ll wait. You should also install the C++ Tools in Visual Studio, because we need the Linker Link.exe.
 
 **Step 3 – Compile markup XML file**
@@ -76,9 +77,9 @@ This Command calls the Markup compiler UICC.exe, the ResourceCompiler Rc.exe and
 
 Another way is to use the GUI program RibbonTools, which you can find in the Windows StartMenu. Now you can open your RibbonMarkup.xml and build the RibbonMarkup.ribbon and a file named RibbonItems.Designer.cs or RibbonItems.Designer.vb.
 
-Explanation: 
-The first program UICC.exe compiles the ribbon markup file to a binary compressed format, along with a small RC file that describes it. 
-The second program Rc.exe creates a native win32 resource file to be attached to the project native resources. 
+Explanation:
+The first program UICC.exe compiles the ribbon markup file to a binary compressed format, along with a small RC file that describes it.
+The second program Rc.exe creates a native win32 resource file to be attached to the project native resources.
 The third program Link.exe creates a resource dll from the native win32 resource file.
 
  

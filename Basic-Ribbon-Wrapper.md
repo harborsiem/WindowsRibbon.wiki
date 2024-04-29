@@ -8,7 +8,7 @@ It will include the latest version of the project code and samples of how to use
 
 Let’s get started.
 
-**Creating .NET wrappers** 
+**Creating .NET wrappers**
 The first thing needed for using Windows Ribbon from .NET is converting the C++ / COM definitions to C# ones.
 
 The files relevant to Ribbon are: UIRibbon.idl, UIRibbonKeydef.h and UIRibbonPropertyHelpers.h. Note that UIRibbon.h is not interesting since it is auto-generated from UIRibbon.idl by the MIDL compiler. All these files are installed with [Windows 7 SDK](https://developer.microsoft.com/en-us/windows/downloads/sdk-archive) or a newer Windows SDK.
@@ -25,11 +25,11 @@ Following the Windows API Code Pack convention, the file UIRibbon.idl was conver
 
 - RibbonCOMClasses.cs – containing Ribbon classes definitions
 
-These files are my conversions of the COM interfaces and types used by Windows Ribbon Framework. These files may change as the project continues since surely, I had some conversions error that will be discovered only when I’ll try to use a certain feature. 
+These files are my conversions of the COM interfaces and types used by Windows Ribbon Framework. These files may change as the project continues since surely, I had some conversions error that will be discovered only when I’ll try to use a certain feature.
 
 The most updated version will be the one on [Github](https://github.com/harborsiem/WindowsRibbon).
 
-**How does the Windows Ribbon Framework work?** 
+**How does the Windows Ribbon Framework work?**
 The full details are provided in [MSDN](https://docs.microsoft.com/en-us/windows/win32/windowsribbon/windowsribbon-introduction), which I recommend reading. Here I’ll only give a short overview so we are all on the same page.
 
 To initialize a ribbon in your application you need to do the following:
@@ -40,7 +40,7 @@ To initialize a ribbon in your application you need to do the following:
 
 3. Have the binary output of the markup compiler stored as a (unmanaged) resource of your application.
 
-4. On application load, CoCreateInstance the UIRibbonFramework class which implements [IUIFramework](https://docs.microsoft.com/en-us/windows/win32/api/uiribbon/nn-uiribbon-iuiframework) interface
+4. On application load, CoCreateInstance the UIRibbonFramework class which implements [IUIFramework](https://docs.microsoft.com/en-us/windows/win32/api/uiribbon/nn-uiribbon-iuiframework) interface.
 
 5. Call [framework.Initialize](https://docs.microsoft.com/en-us/windows/win32/api/uiribbon/nf-uiribbon-iuiframework-initialize) and pass it a reference to your implementation of the [IUIApplication](https://docs.microsoft.com/en-us/windows/win32/api/uiribbon/nn-uiribbon-iuiapplication) interface along with the HWND of your application window.
 
@@ -48,10 +48,10 @@ To initialize a ribbon in your application you need to do the following:
 
 7. Call [framework.LoadUI](https://docs.microsoft.com/en-us/windows/win32/api/uiribbon/nf-uiribbon-iuiframework-loadui) which loads the pre-compiled resource and shows the actual ribbon.
 
-**What have I done, up until now?** 
+**What have I done, up until now?**
 
-In order to facilitate the use of the ribbon within .NET applications wewill create a class that will be used as a [façade](http://en.wikipedia.org/wiki/Facade_pattern) for the Windows Ribbon Framework. 
-Ribbon class is able to support applications with one or more ribbons on different forms. 
+In order to facilitate the use of the ribbon within .NET applications we will create a class that will be used as a [façade](http://en.wikipedia.org/wiki/Facade_pattern) for the Windows Ribbon Framework.
+Ribbon class is able to support applications with one or more ribbons on different forms.
 This class, named Ribbon, will be in charge of initialization and communication with the Windows Ribbon Framework.
 
 The Ribbon class will provide an implementation of *IUIApplication* and handle all the COM details. The Ribbon class is derived from the *System.Windows.Forms.Control* class and handle the steps 4 to 7 written before. The Ribbon must be placed to a Windows Form directly with Top docking.
@@ -66,9 +66,9 @@ The Ribbon class currently exposes 2 methods:
 
 These methods are called by the Ribbon class when the handle is created and destroyed, respectively.
 
-**Summary** 
+**Summary**
 
-This post turned out o be quite long, so I think I’ll just stop here for now. 
+This post turned out to be quite long, so I think I’ll just stop here for now. 
 I’ve put the library code on Github along with a sample application that uses the code to create a simple WinForms application with Ribbon support.
 
 On my next post I’ll provide simple details on how to build your first WinForms Ribbon application using what we’ve developed so far.

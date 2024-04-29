@@ -1,13 +1,13 @@
 ## RecentItems
 
-[Windows Ribbon for WinForms](https://github.com/harborsiem/WindowsRibbon) library now supports working with recent items in the application menu. 
+[Windows Ribbon for WinForms](https://github.com/harborsiem/WindowsRibbon) library now supports working with recent items in the application menu.
 The result of this post is a yet another sample, “16-RecentItems”, found on the project site.
 
  ![RecentItems](./Images/RecentItems.png)
 
 
 
-**What are recent items?** 
+**What are recent items?**
 Recent items are items in a list which appears in the application menu. They don’t have to be file names and they doesn’t have to be recent, although it is recommended.
 
  
@@ -26,7 +26,7 @@ More details can be found at [Recent Items](https://docs.microsoft.com/en-us/win
 
  
 
-**Using RecentItems – Ribbon Markup** 
+**Using RecentItems – Ribbon Markup**
 *Commands* section:
 
  ```xml
@@ -36,7 +36,9 @@ More details can be found at [Recent Items](https://docs.microsoft.com/en-us/win
   <Command Name=“cmdRecentItems“ Id=“1005“ LabelTitle=“Recent Items“ />
 </Application.Commands>
  ```
+
  Views section:
+
  ```xml
 
  <Application.Views>
@@ -63,7 +65,7 @@ Things to note:
 
 
 
-**Using RecentItems – Code Behind** 
+**Using RecentItems – Code Behind**
 Initialization:
 
 ```cs
@@ -108,6 +110,7 @@ private void InitRecentItems()
     _ribbonRecentItems.RecentItems = _recentItems;
 }
 ```
+
 *RibbonRecentItems* is the helper class for working with the recent items feature. It has a property named *RecentItems* of type *IList<RecentItemsPropertySet>*. This property contains the list of the recent items. Note that it is the user responsibility for providing this list and update it when needed (add / remove items, change pinned state).
 
 
@@ -116,7 +119,37 @@ Responding to a click on an item:
 
 ```cs
 
-void _recentItems_ExecuteEvent(object sender, ExcecuteEventArgs e)
+void _recentItems_ExecuteEvent(object sender, ExecuteEventArgs e)
+{
+    RecentItemsEventArgs args = RecentItemsEventArgs.Create(sender, e);
+    if (args.RecentItems != null)
+    {
+        for (int i = 0; i < args.RecentItems.Count; ++i) {
+            string label = args.RecentItems[i].Label;
+            string labelDescription = args.RecentItems[i].LabelDescription;
+            bool pinned = args.RecentItems[i].Pinned;
+            
+            // update pinned value
+            _recentItems[i].Pinned = pinned;
+        }
+    }
+    if (args.SelectedItem != null)
+    {
+        SelectedItem<RecentItemsPropertySet> selected = args.SelectedItem;
+        int selectedItem = selected.SelectedItemIndex;
+        string label = args.SelectedItem.PropertySet.Label;
+        string labelDescription = args.SelectedItem.PropertySet.LabelDescription;
+        bool pinned = args.SelectedItem.PropertySet.Pinned;
+    }
+    int maxCount = RecentItems.MaxCount;
+}
+```
+
+Older code:
+
+```cs
+
+void _recentItems_ExecuteEvent(object sender, ExecuteEventArgs e)
 {
     if (key.PropertyKey == RibbonProperties.RecentItems)
     {
@@ -173,7 +206,8 @@ void _recentItems_ExecuteEvent(object sender, ExcecuteEventArgs e)
     }
 }
 ```
-I know, some explanations are in order. 
+
+I know, some explanations are in order.
 The *ExecuteEvent* event is called on two occasions:
 
 1. When the user clicks on one of the items.
@@ -186,6 +220,3 @@ When the user clicks on an item, the *e.CurrentValue* argument contains the inde
 
 
 When the user changes the pinned status of several items, the *e.CurrentValue* argument contains the new status of the items. It is the user responsibility to update the items in its own list. otherwise the user’s change won’t appear the next time he opens the menu.
-
-
-

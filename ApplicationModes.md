@@ -1,6 +1,6 @@
 ## ApplicationModes
 
-[Windows Ribbon for WinForms](https://github.com/harborsiem/windowsribbon) library now supports Application Modes. 
+[Windows Ribbon for WinForms](https://github.com/harborsiem/windowsribbon) library now supports Application Modes.
 The result of this post is a yet another sample, “13-ApplicationModes”, found on the project site.
 
 
@@ -12,7 +12,7 @@ The result of this post is a yet another sample, “13-ApplicationModes”, foun
 
 
 
-**What are application modes?** 
+**What are application modes?**
 It is best to explain using examples. Applications sometimes have different “modes” in which they show different GUI, for example:
 
 - Simple mode VS Advanced mode
@@ -51,7 +51,7 @@ More details on this subject can be found at [Reconfiguring the Ribbon with Appl
 
  
 
-**Using ApplicationModes – Ribbon Markup** 
+**Using ApplicationModes – Ribbon Markup**
 Following is an example of the views section where you set the ApplicationModes attribute:
 
 ```xml
@@ -87,9 +87,10 @@ Following is an example of the views section where you set the ApplicationModes 
 </Application.Views>
 
 ```
-In this example we create a tab with 3 groups in it: Common, Simple and Advanced. 
-The common group should always appear so we set its *ApplicationModes* attribute to “0,1” 
-The simple group should only appear in simple mode (0). Similarly, the advanced group should only appear in advanced mode (1). 
+
+In this example we create a tab with 3 groups in it: Common, Simple and Advanced.
+The common group should always appear so we set its *ApplicationModes* attribute to “0,1”
+The simple group should only appear in simple mode (0). Similarly, the advanced group should only appear in advanced mode (1).
 Note that the tab element should appear in both modes, so you must also set its *ApplicationModes* attribute to “0,1”.
 Note that you have to set an ApplicationMode to each possible Element if you use *ApplicationModes* for only a few elements. Otherwise you can get a Shutdown of your application when you switch the ApplicationMode.
 
@@ -99,7 +100,7 @@ Note that you have to set an ApplicationMode to each possible Element if you use
 - Groups which are children of core tabs.
 - *Button*, *SplitButton*, *DropDownButton*, *SplitButtonGallery* and *DropDownGallery* but only when those controls are in the application menu.
 
-**ApplicationModes – code behind** 
+**ApplicationModes – code behind**
 Following are two ribbon buttons, “simple” and “advanced”, each changes the current application mode:
 
 ```cs
@@ -122,18 +123,17 @@ public Form1()
     _buttonSwitchToSimple.ExecuteEvent += new EventHandler<ExecuteEventArgs>(_buttonSwitchToSimple_ExecuteEvent);
 }
 
-void _buttonSwitchToAdvanced_ExecuteEvent(object sender, ExcecuteEventArgs e)
+void _buttonSwitchToAdvanced_ExecuteEvent(object sender, ExecuteEventArgs e)
 {
     _ribbon.SetModes(1);
 }
 
-void _buttonSwitchToSimple_ExecuteEvent(object sender, ExcecuteEventArgs e)
+void _buttonSwitchToSimple_ExecuteEvent(object sender, ExecuteEventArgs e)
 {
     _ribbon.SetModes(0);
 }
 
 ```
-
 
 The *Ribbon.SetModes* method is just a simple wrapper that converts a byte array to a compact 32bit integer and pass it to the relevant framework function:
 
@@ -142,7 +142,7 @@ The *Ribbon.SetModes* method is just a simple wrapper that converts a byte array
 public void SetModes(params byte[] modesArray)
 {
     // check that ribbon is initialized
-    if (!Initalized)
+    if (!Initialized)
     {
         return;
     }
@@ -164,5 +164,3 @@ public void SetModes(params byte[] modesArray)
 }
 
 ```
-
-

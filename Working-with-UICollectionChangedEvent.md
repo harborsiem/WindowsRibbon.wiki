@@ -25,8 +25,10 @@
 
 <br/>
 
-In your EventHandler for the *ChangedEvent* you get the *UICollectionChangedEventArgs* class. 
+In your EventHandler for the *ChangedEvent* you get the *UICollectionChangedEventArgs* class.
+
 #### UICollectionChangedEventArgs Class
+
 **Properties**
 
 | Name     | Description                                             |
@@ -41,4 +43,3 @@ In your EventHandler for the *ChangedEvent* you get the *UICollectionChangedEven
 
 <br/>
 Example: see description of the ComboBox
-

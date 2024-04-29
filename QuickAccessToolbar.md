@@ -1,13 +1,13 @@
 ## QuickAccessToolbar
 
-[Windows Ribbon for WinForms](https://github.com/harborsiem/WindowsRibbon) library now supports working with the ribbon quick access toolbar. 
+[Windows Ribbon for WinForms](https://github.com/harborsiem/WindowsRibbon) library now supports working with the ribbon quick access toolbar.
 The result of this post is a yet another sample, “17-QuickAccessToolbar”, found on the project site.
 
  ![QuickAccessToolbar](./Images/QuickAccessToolbar.png)
 
 
 
-**What is Quick Access Toolbar (QAT)?** 
+**What is Quick Access Toolbar (QAT)?**
 Quick access toolbar resides on the left of the window title. The user can save their common ribbon commands he wants to easily access. A user can add a Ribbon *Button* (or *ToggleButton* or *CheckBox*) to the QAT by right clicking it and select “Add to Quick Access Toolbar”.
 
 Since Windows 8 the user can also add a *ComboBox*, *DropDownGallery*, *SplitButtonGallery* and *InRibbonGallery* to the QAT. Best practice for the new controls since Windows 8 is, that they are unchecked in the markup file. They can set to check state by user or code after these new controls are populated with items or commands in the code behind.
@@ -26,7 +26,7 @@ More details can be found at [Quick Access Toolbar](https://docs.microsoft.com/e
 
  
 
-**Using QuickAccessToolbar – Ribbon Markup** 
+**Using QuickAccessToolbar – Ribbon Markup**
 Following is an example of a views section that uses QuickAccessToolbar:
 
 ```xml
@@ -63,7 +63,7 @@ Another thing you can see in the markup is the use of *QuickAccessToolbar.Applic
 
  
 
-**Using QuickAccessToolbar – Code Behind** 
+**Using QuickAccessToolbar – Code Behind**
 Initialization:
 
 ```cs
@@ -99,9 +99,28 @@ void _ribbonQuickAccessToolbar_ExecuteEvent(object sender, ExecuteEventArgs e)
     MessageBox.Show(“Open customize commands dialog..”);
 }
 ```
+
 The application developer should probably load a dialog that allows the user to select commands and then set them by manipulating the commands list.
 
 Manipulating commands list:
+
+```cs
+
+void _buttonNew_ExecuteEvent(object sender, ExecuteEventArgs e)
+{
+    // changing QAT commands list 
+    UICollection<QatCommandPropertySet> itemsSource = _ribbonQuickAccessToolbar.QatItemsSource;
+    itemsSource.Clear();
+    itemsSource.Add(new QatCommandPropertySet() 
+                    { CommandID = (uint)RibbonMarkupCommands.cmdButtonNew });
+    itemsSource.Add(new QatCommandPropertySet() 
+                    { CommandID = (uint)RibbonMarkupCommands.cmdButtonOpen });
+    itemsSource.Add(new QatCommandPropertySet() 
+                    { CommandID = (uint)RibbonMarkupCommands.cmdButtonSave });
+}
+```
+
+Older version:
 
 ```cs
 
@@ -118,6 +137,7 @@ void _buttonNew_ExecuteEvent(object sender, ExecuteEventArgs e)
                     { CommandID = (uint)RibbonMarkupCommands.cmdButtonSave });
 }
 ```
+
 This code is very similar to the code for manipulating the command list of a gallery.
 
 
@@ -125,9 +145,22 @@ This code is very similar to the code for manipulating the command list of a gal
 Read QAT commands list:
 The commands id’s are in the list _checkedCommands.
 > !Note:  
-> Only checked commands are in QAT.ItemsSource
+> Only checked commands are in QAT.QatItemsSource or QAT.ItemsSource
 
 <br/>
+
+```cs
+
+      UICollection<QatCommandPropertySet> qatitemsSource = QAT.QatItemsSource;
+      List<uint> _checkedCommands = new List<uint>();
+      foreach (QatCommandPropertySet propSet in qatitemsSource)
+      {
+           uint id = propSet.CommandID;
+           _checkedCommands.Add(id);
+      }
+```
+
+Older version:
 
 ```cs
 
@@ -149,6 +182,15 @@ The commands id’s are in the list _checkedCommands.
 
 
 Add a checked command to the QAT:
+
+```cs
+
+       UICollection<QatCommandPropertySet> qatitemsSource = QAT.QatItemsSource;
+       qatitemsSource.Add(new QatCommandPropertySet()
+           { CommandID = Cmd.cmdSensorsInRibbon });
+```
+
+Older version:
 
 ```cs
 
@@ -184,6 +226,3 @@ void _buttonOpen_ExecuteEvent(object sender, ExecuteEventArgs e)
 You can save the settings in any .NET stream object, usually it should be saved into a file or the registry.
 
 The settings which are saved are: QAT commands list, ribbon *QuickAccessToolbarDock* property and ribbon *Minimized* property.
-
-
-

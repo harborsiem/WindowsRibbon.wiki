@@ -51,13 +51,17 @@ In Code behind you can write:
 
 ButtonHeatCurve.TooltipDescription = "Heating" + (char)0xa + "Curve";
 ```
+
 In Xml markup you can write this with a text editor to the TooltipDescription:
+
 ```xml
 
 Heating&xA;Curve
 ```
+
 In RibbonTools you write to TooltipDescription:
-```
+
+```xml
 Heating\nCurve
 ```
 
@@ -80,6 +84,8 @@ See Samples\CS\Mainform, Tab "Page Layout", Group1, Group2, Group4. Also have a 
 
 All Ribbon Controls like *RibbonButton* now have a free *Tag* Property with the type *Object*. You can use it like you want.
 There is also a new Property *CommandType* with the enum type *RibbonLib.Interop.CommandType*. This property is set by the Framework when the Framework uses this Ribbon Control in the view.
+<br/>
+Since Ribbon V2.15.0 there is a Name property. This can be set by user after instantiation. This maybe helpful for debugging.
 
 ### Hints for MDI applications with the Windows Ribbon
 

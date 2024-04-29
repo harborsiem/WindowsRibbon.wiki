@@ -13,7 +13,7 @@ The result of this post looks like this:
 
 
 
-**SplitButton vs DropDownButton** 
+**SplitButton vs DropDownButton**
 What is actually the difference between those two?
 
 *DropDownButton* is NOT a button, meaning clicking it does nothing. Hovering over it will open a list of buttons.
@@ -24,7 +24,7 @@ The common use for a *DropDownButton* is when you want to expose a set of items 
 
 The common use for a *SplitButton* is when you want to expose a set of items which has an obvious default option. Think of “Save As” button, where there is a default save format.
 
-**Using SplitButton and DropDownButton in Ribbon Application Menu** 
+**Using SplitButton and DropDownButton in Ribbon Application Menu**
 The commands markup is the same as before, just define some command to be listed later in the Application.Views markup. For example:
 
 ```xml
@@ -48,6 +48,7 @@ The commands markup is the same as before, just define some command to be listed
   </Command.LargeImages>
 </Command>
 ```
+
 The relevant views markup is defined as follows:
 
 ```xml
@@ -75,7 +76,7 @@ The relevant views markup is defined as follows:
 
 The code behind section is also the same as in the previous post (ApplicationMenu with Buttons). Just register to the *ExecuteEvent* event of the corresponding button.
 
-**MenuGroup** 
+**MenuGroup**
 A menu group is a collection of menu items inside the application menu. the most useful feature it provides is giving a title to a group of items, like “File Menu” in the last image.
 
 If you just want a simple separator between menu items you use a *MenuGroup* that is not attached to any command.

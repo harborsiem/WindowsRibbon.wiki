@@ -19,8 +19,7 @@ Now we will write a new WinForms application with ribbon that uses the applicati
 As always, the entire code is available at [Github.com](https://github.com/harborsiem/WindowsRibbon)  
 
 **General markup review** 
-Just a reminder, our basic ribbon markup looks like this:   
-
+Just a reminder, our basic ribbon markup looks like this:
 
 ```xml
 
@@ -36,9 +35,7 @@ Just a reminder, our basic ribbon markup looks like this:
 
 ```
 
-
-
-**Defining Commands in Ribbon Markup** 
+**Defining Commands in Ribbon Markup**
 Following is a definition of some commands in ribbon markup:
 
 ```xml
@@ -122,15 +119,14 @@ Setting a key shortcut for a menu item is done by adding "&amp;amp;" in *LabelTi
 
 <br/>
 
-**Some comments about image resources in Ribbon markup** 
+**Some comments about image resources in Ribbon markup**
 The filename defined in the markup (like in *LargeImages* and *SmallImages* element), should be a valid (relative or full) path to a filename, otherwise the resource compiler (rc.exe) will output a compilation error: “error RC2135: file not found: *filename*”.
 The image file format should be BMP with 32 BPP ARGB pixel format. Many image editing programs, like Microsoft Paint do not preserve the highest order 8-bit alpha channel when saving, thus creating only 24-bit images, the result is that the image will not appear at all. 
 
 Under both images elements you can put several image files in different sizes, the ribbon framework will choose the best size according to the current DPI setting. For us, normal users, setting two images for 32×32 and 16×16 should be enough. For more information, see ["Specifying Ribbon Image Resources"](https://docs.microsoft.com/en-us/windows/win32/windowsribbon/windowsribbon-imageformats) on MSDN.
 
-**Defining Views in Ribbon Markup** 
+**Defining Views in Ribbon Markup**
 Following is a definition of the *Application.Views* part of our ribbon markup:
-
 
 ```xml
 
@@ -155,7 +151,7 @@ Following is a definition of the *Application.Views* part of our ribbon markup:
 
 Explanation: here we define an application menu that contains two menu groups and 4 buttons. The button CommandName attribute points to the command that this button should trigger upon click.
 
-**Handling Ribbon Events** 
+**Handling Ribbon Events**
 Here we will see how to handle the event of clicking of one of our menu buttons.
 
 The following code reside in our *RibbonItems.Designer.cs* code file:
@@ -178,7 +174,7 @@ public RibbonButton ButtonExit { get; private set; }
 
 ```
 
-This is just a generated helper class, to make the code more readable. Every command ID gets a readable symbol. 
+This is just a generated helper class, to make the code more readable. Every command ID gets a readable symbol.
 
 Update (18.11.2009): Handling ribbon events is now as simple as normal .NET events. Implementing *IUICommandHandler* by the user is no longer required.
 
@@ -200,8 +196,6 @@ void _buttonNew_ExecuteEvent(object sender, ExecuteEventArgs e)
 
 ```
 
-
-
 Naturally we added to the beginning of the file:
 
 ```cs
@@ -213,12 +207,6 @@ using RibbonLib.Interop;
 
 ```
 
-
-
 So, there you have it, a WinForms application with a Ribbon Application Menu.
 
  ![ApplicationMenu_Button](./Images/ApplicationMenu_Button.png)
-
-
-
-

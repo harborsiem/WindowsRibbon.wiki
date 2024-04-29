@@ -1,6 +1,6 @@
 ## ContextPopup
 
-[Windows Ribbon for WinForms](https://github.com/harborsiem/WindowsRibbon) library now supports using a Context Popup. 
+[Windows Ribbon for WinForms](https://github.com/harborsiem/WindowsRibbon) library now supports using a Context Popup.
 The result of this post is a yet another sample, “15-ContextPopup”, found on the project site.
 
  ![ContextPopup](./Images/ContextPopup.png)
@@ -8,7 +8,7 @@ The result of this post is a yet another sample, “15-ContextPopup”, found on
 
 
 **What is a Context Popup?** 
-A context popup is a combination of a small toolbar (called MiniToolbar) and a context menu, which a ribbon enabled application can provide. This popup usually appears when right-clicking an application surface and it usually provide common operation relevant for the clicked surface. 
+A context popup is a combination of a small toolbar (called MiniToolbar) and a context menu, which a ribbon enabled application can provide. This popup usually appears when right-clicking an application surface and it usually provide common operation relevant for the clicked surface.
 
 Basically, it’s just another way to get to your ribbon commands. In fact, since the MiniToolbar (the upper part of the context popup) can’t be access using the keyboard, Microsoft strongly recommends that every command should be also available using the standard ribbon interface.
 
@@ -18,7 +18,7 @@ More details can be found at [Context Popup](https://docs.microsoft.com/en-us/wi
 
  
 
-**Using ContextPopup – Ribbon Markup** 
+**Using ContextPopup – Ribbon Markup**
 Following is an example of defining a context popup. Only the *Views* section is presented since the *Commands* section is obvious. The result of this markup is shown in the image above.
 
  ```xml
@@ -61,6 +61,7 @@ Following is an example of defining a context popup. Only the *Views* section is
   </Ribbon>
 </Application.Views>
  ```
+
 Things to note:
 
 1.	In the *ContextPopup.MiniToolbars* element you can define a list of available mini toolbars (upper parts).
@@ -69,10 +70,10 @@ Things to note:
 
 
 
-**Using ContextPopup – Code Behind** 
+**Using ContextPopup – Code Behind**
 In order to show the predefined context popups I present here two ways: the recommended way and the convenient way.
 
-<u>The recommended way</u> 
+<u>The recommended way</u>
 Use the method, *Ribbon.ShowContextPopup* to show a given context popup in a certain location, usually as a response to right clicking:
 
 ```cs
@@ -103,7 +104,7 @@ Note that the ShowContextPopup gets the location in screen coordinates, so a tra
 
  
 
-<u>The convenient way</u> 
+<u>The convenient way</u>
 If you are used to program client applications in .NET you must be familiar with [ContextMenuStrip](https://docs.microsoft.com/en-us/dotnet/api/system.windows.forms.contextmenustrip?view=netframework-4.8) class. Every WinForms control has a *ContextMenuStrip* property where you can attach an instance of a predefined *ContextMenuStrip* instance, thus letting the .NET framework handle the opening of the context menu for you. Unfortunately, the *ContextMenuStrip* property works only with *ContextMenuStrip* instances (An IContextMenuStrip interface would be great...), so you can’t easily replace the .NET implementation of a context menu with our new ribbon-based implementation.
 
  
@@ -126,13 +127,12 @@ public Form1()
     panel1.ContextMenuStrip = _ribbonContextMenuStrip;
 }
 ```
+
 As you can see from the code, it is shorter and use the standard .NET way for setting context menus on controls.
 
 
 
 Let’s see the “magic” in action:
-
-
 
 ```cs
 
@@ -157,12 +157,13 @@ public class RibbonContextMenuStrip : ContextMenuStrip
     }
 }
 ```
+
 > !Note:  
 > The RibbonContextMenuStrip is NOT part of the Windows Ribbon for WinForms library. The code is available as part of the sample “15-ContextPopup”. It works but I don’t like it.
 
 
 
-**Ribbon Properties** 
+**Ribbon Properties**
 This section has nothing to do with context popup.
 
 
@@ -171,11 +172,11 @@ The ribbon library now supports 3 general properties for the ribbon UI:
 
 
 
-- *Minimized* – Specifies whether the ribbon is in a collapsed or expanded state. 
+- *Minimized* – Specifies whether the ribbon is in a collapsed or expanded state.
   Property Identifier: UI_PKey_Minimized
-- *Viewable* – Specifies whether the ribbon user interface (UI) is in a visible or hidden state. 
+- *Viewable* – Specifies whether the ribbon user interface (UI) is in a visible or hidden state.
     Property Identifier: UI_PKey_Viewable
-- *QuickAccessToolbarDock* – Specifies whether the quick access toolbar is docked at the top or at the bottom. 
+- *QuickAccessToolbarDock* – Specifies whether the quick access toolbar is docked at the top or at the bottom.
     Property Identifier: UI_PKey_QuickAccessToolbarDock
 
 

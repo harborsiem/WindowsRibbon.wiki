@@ -1,12 +1,12 @@
 ## CheckBox and ToggleButton 
-In short, I’ve added support for *CheckBox* and *ToggleButton* ribbon controls. 
+In short, I’ve added support for *CheckBox* and *ToggleButton* ribbon controls.
 A new sample, named “10-CheckBox” has been added to the project site. The result look like this:
 
  ![ToggleButton](./Images/ToggleButton.png)
 
 
 
-**Using CheckBox and ToggleButton – Ribbon Markup** 
+**Using CheckBox and ToggleButton – Ribbon Markup**
 
 Commands and Views sections:
 
@@ -53,7 +53,8 @@ Commands and Views sections:
 </Application>
 
 ```
-**Using CheckBox and ToggleButton – Code Behind** 
+
+**Using CheckBox and ToggleButton – Code Behind**
 
 Initializing:
 
@@ -72,6 +73,7 @@ public Form1()
 }
 
 ```
+
 Update (18.11.2009): The updated version of the Ribbon class provides an implementation for *IUICommandHandler*, so the user doesn’t need to implement Execute and UpdateProperty methods anymore.
 
 Get / Set CheckBox status:

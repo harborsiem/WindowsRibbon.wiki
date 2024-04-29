@@ -1,6 +1,6 @@
 ## WindowsRibbon Internals
 
-**Windows Ribbon for WinForms Library Internal Design Issues** 
+**Windows Ribbon for WinForms Library Internal Design Issues**
 <u>Warning</u>: the rest of this post is extremely boring. It discusses internal details of my ribbon library implementation. This doesn’t change anything for the user of the library.
 
 So now that I’m the only one left, I can discuss some internal details of the library. I’ve just made a major refactoring of the ribbon library.
@@ -19,12 +19,12 @@ What I’ve done was encapsulate common code in classes, so they can be reused i
 
 So now every ribbon control is composed from several properties’ providers (like *ImagePropertiesProvider* and *TooltipPropertiesProvider*) and events providers (like *ExecuteEventsProvider* and *PreviewEventsProvider*).
 
-> !Note:   
+> !Note:
 > The following sentence is hard, but there is an example right after, so be strong.
 
 Each provider component has its own interface which the using-control also implements by delegating the execution to the component.
 
-For example, I have an *ImagePropertiesProvider* class that implements the interface *IImagePropertiesProvider*, which exposes 4 image properties (*LargeImage*, *SmallImage*, …). 
+For example, I have an *ImagePropertiesProvider* class that implements the interface *IImagePropertiesProvider*, which exposes 4 image properties (*LargeImage*, *SmallImage*, …).
 In my *Button* helper class, I create a member variable of type *ImagePropertiesProvider* and make the Button class also implement *IImagePropertiesProvider* by calling the corresponding methods on the member variable.
 
 This is one of those cases where multiple inheritance was really missing. As a substitute, what I did was used multiple inheritance of interfaces, aggregation and [delegation pattern](http://en.wikipedia.org/wiki/Delegation_pattern). So, the controls still have some duplicated code (the delegation code) but this code is really simple and has no logic in it.
@@ -71,12 +71,12 @@ The end result of the review is as follow:
 
 - I’ve created my own version of *PropertyKey* class, which is basically a copy of the one PreviewRibbon use, only I’ve separated the *PropertyKey* definition from ribbon related code.
 
-- I’ve created my own version of *PropVariant* class. 
-Decimal value handling is taken from PreviewRibbon (well done!). 
+- I’ve created my own version of *PropVariant* class.
+Decimal value handling is taken from PreviewRibbon (well done!).
 Vectors handling is taken from Windows API Code Pack.
 
 - As a small bonus, since now I have my own versions of *PropertyKey* and *PropVariant*, the project doesn’t depend anymore on Windows API Code Pack.
 
 - Changed the naming convention of the ribbon enums (removed UI_ prefix) and ribbon property keys (removed UI_PKEY_ prefix).
 
-Update 25.02.2020: I cannot find PreviewRibbon or RibbonExplorer anymore on the web. 
+Update 25.02.2020: I cannot find PreviewRibbon or RibbonExplorer anymore on the web.

@@ -1,4 +1,5 @@
 ## Working with EventLogger
+
 > !Note:  
 > Only available since Windows 8.
 
@@ -25,8 +26,10 @@ From an instance of the Ribbon class you can get an instance of the EventLogger 
 
 <br/>
 
-In your EventHandler for the *LogEvent* you get the *EventLoggerEventArgs* class. 
+In your EventHandler for the *LogEvent* you get the *EventLoggerEventArgs* class.
+
 #### EventLoggerEventArgs Class
+
 **Properties**
 
 | Name              | Description                                                  |

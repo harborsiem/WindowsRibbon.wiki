@@ -22,7 +22,7 @@ For C++ or some other languages, it might be useful to set another ResourceName 
 You can also use the RibbonTools from command line, batch file, … for building the ribbon files.
 The possible command parameters are listed when you call RibbonTools /?.
 
-For building the ribbon files you have to call 
+For building the ribbon files you have to call
 
 1. RibbonTools path_to_markup_file --build
 

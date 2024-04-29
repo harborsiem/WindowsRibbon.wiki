@@ -84,6 +84,10 @@ public Form1()
     _ribbonItems = new RibbonItems(_ribbon);
     _comboBox2 = _ribbonItems.ComboBox2;
     _comboBox2.RepresentativeString = "XXXXXXXXXXX";
+
+    _comboBox2.CategoriesReady += ComboBox2_CategoriesReady;
+    _comboBox2.ItemsSourceReady += ComboBox2_ItemsSourceReady;
+
 }
 
 ```
@@ -97,7 +101,34 @@ Adding categories and items to the ComboBox is done like this:
 
 ```cs
 
-private void Form1_Load(object sender, EventArgs e)
+private void ComboBox2_CategoriesReady(object sender, EventArgs e)
+{
+    // set combobox2 label
+    _comboBox2.Label = "Advanced Combo";
+    
+    // set _comboBox2 categories
+    UICollection<GalleryItemPropertySet> categories2 = _comboBox2.GalleryCategories;
+    categories2.Clear();
+    categories2.Add(new GalleryItemPropertySet() { Label="Category 1", CategoryID=1 });
+    categories2.Add(new GalleryItemPropertySet() { Label="Category 2", CategoryID=2 });
+}
+
+    // set _comboBox2 items
+private void ComboBox2_ItemsSourceReady(object sender, EventArgs e)
+{
+    UICollection<GalleryItemPropertySet> itemsSource2 = _comboBox2.GalleryItemItemsSource;
+    itemsSource2.Clear();
+    itemsSource2.Add(new GalleryItemPropertySet() { Label="Label 1", CategoryID=1 });
+    itemsSource2.Add(new GalleryItemPropertySet() { Label="Label 2", CategoryID=1 });
+    itemsSource2.Add(new GalleryItemPropertySet() { Label="Label 3", CategoryID=2 });
+}
+```
+
+Older code:
+
+```cs
+
+private void ComboBox2_CategoriesReady(object sender, EventArgs e)
 {
     // set combobox2 label
     _comboBox2.Label = "Advanced Combo";
@@ -107,7 +138,11 @@ private void Form1_Load(object sender, EventArgs e)
     categories2.Clear();
     categories2.Add(new GalleryItemPropertySet() { Label="Category 1", CategoryID=1 });
     categories2.Add(new GalleryItemPropertySet() { Label="Category 2", CategoryID=2 });
+}
+
     // set _comboBox2 items
+private void ComboBox2_ItemsSourceReady(object sender, EventArgs e)
+{
     IUICollection itemsSource2 = _comboBox2.ItemsSource;
     itemsSource2.Clear();
     itemsSource2.Add(new GalleryItemPropertySet() { Label="Label 1", CategoryID=1 });
@@ -117,7 +152,8 @@ private void Form1_Load(object sender, EventArgs e)
 ```
 
 > !Note:  
-> Adding items and categories can be done only AFTER the Ribbon Framework has been initialized.
+> Adding items and categories can be done only AFTER the Ribbon Framework has been initialized
+> in ItemsSourceReady or CategoriesReady event or later on.
 
 **IUICollection Events**
 Objects that implements *IUICollection* interface usually expose an *OnChanged* event that is called when the collection has changed due to: Insert item, Remove item, Replace item, Reset collection.
@@ -129,13 +165,26 @@ Following is an example of using it:
 
 private RegisterEvent()
 {
+    _comboBox1.GalleryItemItemsSource.ChangedEvent += _ChangedEvent_ChangedEvent;
+}
+ 
+void _ChangedEvent_ChangedEvent(object sender, UICollectionChangedEventArgs e)
+{
+    MessageBox.Show("Got ChangedEvent event. Action = " + e.Action.ToString());
+}
+```
+
+Older code:
+
+```cs
+
+private RegisterEvent()
+{
     _uiCollectionChangedEvent = new UICollectionChangedEvent();
     _uiCollectionChangedEvent.Attach(_comboBox1.ItemsSource);
     _uiCollectionChangedEvent.ChangedEvent += 
         new EventHandler<UICollectionChangedEventArgs>(_ChangedEvent_ChangedEvent);
 }
- 
- 
  
 void _ChangedEvent_ChangedEvent(object sender, UICollectionChangedEventArgs e)
 {
