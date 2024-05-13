@@ -42,7 +42,7 @@ If you want to write the listed properties in the code behind, it is recommended
 
 ### Hints for Line breaks in String-Properties
 
-For some Ribbon Controls there are line breaks possible for the Properties LabelDescription and TooltipDescription. You can set a line break in the markup by a Text Editor, in the code behind or since RibbonTools version 1.3.7 also in the RibbonTools.
+For some Ribbon Controls there are line breaks possible for the Properties LabelTitle (Label), LabelDescription, TooltipTitle and TooltipDescription. You can set a line break in the markup by a Text Editor, in the code behind or since RibbonTools version 1.3.7 also in the RibbonTools.
 
 In the following example we have defined a Command for a RibbonButton with the name "ButtonHeatCurve".
 In Code behind you can write:
@@ -56,7 +56,7 @@ In Xml markup you can write this with a text editor to the TooltipDescription:
 
 ```xml
 
-Heating&xA;Curve
+Heating&#xA;Curve
 ```
 
 In RibbonTools you write to TooltipDescription:
@@ -96,6 +96,14 @@ If one want a maximized MDI Form inside the Mainform, you have to do extra effor
 
 Alternatively, one can use a TabControl with some effort for closing, hiding, ....
 If there are other ideas you're welcome to write an issue or discussion
+
+<br/>
+
+### Hints for using 4 byte Unicode characters (e.g. Chinese) with the Windows Ribbon
+
+For the LabelTitle (Label) property you should set a Line break as last character.
+This will avoid an extra Line break for the last character in the Label text.
+[See also](News-and-Hints)(### Hints for Line breaks in String-Properties) in this document.
 
 <br/>
 
