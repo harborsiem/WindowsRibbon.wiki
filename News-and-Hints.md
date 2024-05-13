@@ -103,7 +103,7 @@ If there are other ideas you're welcome to write an issue or discussion
 
 For the LabelTitle (Label) property you should set a Line break as last character.
 This will avoid an extra Line break for the last character in the Label text.
-[See also](News-and-Hints)(### Hints for Line breaks in String-Properties) in this document.
+[See also, Hints for Line breaks in String-Properties](#hints-for-line-breaks-in-string-properties) in this document.
 
 <br/>
 
