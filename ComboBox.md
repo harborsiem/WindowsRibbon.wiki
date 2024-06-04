@@ -13,8 +13,14 @@ Every ribbon control has properties that defines the way it looks and behaves. H
 - *ItemsSource* – The list of ComboBox items. It is exposed as an *IUICollection* where every element in the collection is of type: *IUISimplePropertySet*. More on this later.
  Property Identifier: UI_PKEY_ItemsSource
 
+or
+- *GalleryItemItemsSource* - The list of ComboBox items. It is exposed as an *UICollection* where every element in the collection is of type: *GalleryItemPropertySet*.
+
 - *Categories* – The list of categories. Also exposed as an *IUICollection* of *IUISimplePropertySet* elements.
  Property Identifier: UI_PKEY_Categories
+
+or
+- *GalleryCategories* - The list of categories. Also exposed as an *UICollection* of *GalleryItemPropertySet* elements.
 
 - *SelectedItem* – The index of the selected item in the ComboBox. If nothing is selected returns *UI_Collection_InvalidIndex*, which is a fancy way to say -1.
  Property Identifier: UI_PKEY_SelectedItem
@@ -30,6 +36,12 @@ Property Identifier: UI_PKEY_RepresentativeString
 **Common Appearance & Image Properties**
 
 See these sections at [Windows Ribbon for WinForms, Spinner](Spinner)
+
+**ComboBox Methods** (version V2.16.0)
+
+- *void InvalidateCategories()* - Invalidate Categories for the Ribbon UI
+
+- *void InvalidateItemsSource()* - Invalidate ItemsSource for the Ribbon UI
 
 **Using ComboBox – Ribbon Markup**
 As always, a command should be defined:

@@ -44,3 +44,6 @@ namespace RibbonLib.Controls
 
 > [!Hint]
 > If you have more than one Ribbon Control for different Forms in the project, then you should name the RibbonMarkup.xml to RibbonMarkup1.xml, RibbonMarkup2.xml, ... RibbonMarkup9.xml because we got different classes of RibbonItems(x).Designer.cs . The build tool takes the last number of the xml filename for the RibbonItems file.
+
+With optional setting switch "Wrapper class name like Markup file instead RibbonItems" one can generate a wrapper file and class name like the markup file.
+This will help for multiple Ribbon Controls in an application.
